@@ -74,6 +74,12 @@
    "auteur": "Nheyob (cropped by Rabanus Flavus )",
    "licence": "CC BY-SA 3.0"
   },
+  "andre-kaggwa": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/St._Andrew_Kaggwa_Monument.jpg/500px-St._Andrew_Kaggwa_Monument.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:St._Andrew_Kaggwa_Monument.jpg",
+   "auteur": "Fiktube",
+   "licence": "CC BY-SA 4.0"
+  },
   "andre-kim-taegon": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Korean_priest-Andrew_Kim_Taegon-02.jpg/500px-Korean_priest-Andrew_Kim_Taegon-02.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Korean_priest-Andrew_Kim_Taegon-02.jpg",
@@ -141,9 +147,9 @@
    "licence": "CC BY 4.0"
   },
   "ap-annonciation-nazareth": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Annunciation_Melozzo_da_Forli_Pantheon.jpg/500px-Annunciation_Melozzo_da_Forli_Pantheon.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Annunciation_Melozzo_da_Forli_Pantheon.jpg",
-   "auteur": "Jastrow",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Georgia_Kintsvisi_fresco.jpg/500px-Georgia_Kintsvisi_fresco.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Georgia_Kintsvisi_fresco.jpg",
+   "auteur": "uploader Koperczak ( talk ) 06:28, 24 March 2009 (UTC)",
    "licence": "Public domain"
   },
   "ap-apparition-mariale-de-knock-q93380182": {
@@ -255,16 +261,22 @@
    "licence": "Public domain"
   },
   "ap-christ-saint-ignace-la-storta": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/La_Storta_%28Roma%29_-_Cappella_di_Sant%E2%80%99Ignazio_1.JPG/500px-La_Storta_%28Roma%29_-_Cappella_di_Sant%E2%80%99Ignazio_1.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:La_Storta_(Roma)_-_Cappella_di_Sant%E2%80%99Ignazio_1.JPG",
-   "auteur": "Croberto68",
-   "licence": "CC BY-SA 3.0"
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Ignatius_Loyola.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ignatius_Loyola.jpg",
+   "auteur": "Anonymous Unknown author",
+   "licence": "Public domain"
+  },
+  "ap-christ-saint-jean-de-la-croix-segovie": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Johncross5.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Johncross5.jpg",
+   "auteur": "Anonymous artist 17C",
+   "licence": "Public domain"
   },
   "ap-christ-saint-martin-amiens": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/EgliseSaintMartinLuch%C3%A9.JPG/500px-EgliseSaintMartinLuch%C3%A9.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:EgliseSaintMartinLuch%C3%A9.JPG",
-   "auteur": "Benchaum",
-   "licence": "CC BY-SA 3.0"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Lucas_Cranach_d.%C3%84._%28Werkst.%29_-_Portr%C3%A4t_des_Martin_Luther_%28Lutherhaus_Wittenberg%29.jpg/500px-Lucas_Cranach_d.%C3%84._%28Werkst.%29_-_Portr%C3%A4t_des_Martin_Luther_%28Lutherhaus_Wittenberg%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._(Werkst.)_-_Portr%C3%A4t_des_Martin_Luther_(Lutherhaus_Wittenberg).jpg",
+   "auteur": "Workshop of Lucas Cranach the Elder",
+   "licence": "Public domain"
   },
   "ap-christ-saint-paul-damas": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Fr_Camilo_Conversi%C3%B3n_de_San_Pablo_Museo_Provincial._Segovia.jpg/500px-Fr_Camilo_Conversi%C3%B3n_de_San_Pablo_Museo_Provincial._Segovia.jpg",
@@ -339,10 +351,10 @@
    "licence": "CC BY-SA 3.0"
   },
   "ap-notre-dame-de-toute-aide-querrien": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Chapelle-Notre-Dame-de-Toute-Aide-CoteSud-Querrien-La-Prenessaye-byRundvald.jpg/500px-Chapelle-Notre-Dame-de-Toute-Aide-CoteSud-Querrien-La-Prenessaye-byRundvald.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Chapelle-Notre-Dame-de-Toute-Aide-CoteSud-Querrien-La-Prenessaye-byRundvald.jpg",
-   "auteur": "Rundvald",
-   "licence": "CC BY-SA 4.0"
+   "src": "https://upload.wikimedia.org/wikipedia/commons/2/26/Perpetual_help_original_icon.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Perpetual_help_original_icon.jpg",
+   "auteur": "Unknown author Unknown author",
+   "licence": "Public domain"
   },
   "ap-notre-dame-des-larmes-q56345344": {
    "src": "https://upload.wikimedia.org/wikipedia/commons/4/40/Nossa_Senhora_das_Lagrimas_%28Our_Lady_of_Tears%29.jpg",
@@ -357,9 +369,9 @@
    "licence": "Public domain"
   },
   "ap-notre-dame-du-bon-succes-quito": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Nuestrasenorabuensuceso-marianajesustorres.png/500px-Nuestrasenorabuensuceso-marianajesustorres.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Nuestrasenorabuensuceso-marianajesustorres.png",
-   "auteur": "Anonymous",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/OUR_LADY_OF_GOOD_SUCCESS_IN_QUITO.jpg/500px-OUR_LADY_OF_GOOD_SUCCESS_IN_QUITO.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:OUR_LADY_OF_GOOD_SUCCESS_IN_QUITO.jpg",
+   "auteur": "Francisco del Castillo who was a carver",
    "licence": "Public domain"
   },
   "ap-notre-dame-du-laus": {
@@ -417,10 +429,10 @@
    "licence": "CC BY-SA 4.0"
   },
   "ap-saint-michel-jeanne-d-arc": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Contemporaine_afb_jeanne_d_arc.png/500px-Contemporaine_afb_jeanne_d_arc.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Contemporaine_afb_jeanne_d_arc.png",
-   "auteur": "Clément de Fauquembergue",
-   "licence": "Public domain"
+   "src": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Michael4.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Michael4.jpg",
+   "auteur": "Michael Jaletzke",
+   "licence": "CC BY-SA 3.0"
   },
   "ap-saint-michel-mont-gargan": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/St_Michel_de_Gargan.jpg/500px-St_Michel_de_Gargan.jpg",
@@ -435,10 +447,10 @@
    "licence": "CC BY-SA 3.0"
   },
   "ap-saint-michel-tlaxcala": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Michel_Bussi_2.jpg/500px-Michel_Bussi_2.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Michel_Bussi_2.jpg",
-   "auteur": "Jean-Marie DAVID-LEBRET",
-   "licence": "CC BY-SA 4.0"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Francisco_de_Zurbar%C3%A1n_-_Saint_Didacus_of_Alcal%C3%A1.jpg/500px-Francisco_de_Zurbar%C3%A1n_-_Saint_Didacus_of_Alcal%C3%A1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_-_Saint_Didacus_of_Alcal%C3%A1.jpg",
+   "auteur": "Francisco de Zurbarán",
+   "licence": "Public domain"
   },
   "ap-saint-raphael-cordoue": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Antonio_del_Pollaiolo_-_Tobias_and_the_Angel_-_WGA18047.jpg/500px-Antonio_del_Pollaiolo_-_Tobias_and_the_Angel_-_WGA18047.jpg",
@@ -489,9 +501,9 @@
    "licence": "Public domain"
   },
   "barthelemy": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Matteo_di_Giovanni_003.jpg/500px-Matteo_di_Giovanni_003.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Matteo_di_Giovanni_003.jpg",
-   "auteur": "",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Circle_of_Jusepe_de_Ribera_-_Saint_Bartholomew%2C_1961.1.52%2C_1643.jpg/500px-Circle_of_Jusepe_de_Ribera_-_Saint_Bartholomew%2C_1961.1.52%2C_1643.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Circle_of_Jusepe_de_Ribera_-_Saint_Bartholomew,_1961.1.52,_1643.jpg",
+   "auteur": "Jusepe de Ribera",
    "licence": "Public domain"
   },
   "basile-cesaree": {
@@ -860,6 +872,12 @@
    "auteur": "Template:Unknown Master, Italian (active 1280s)",
    "licence": "Public domain"
   },
+  "eu-avignon-1433": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Roue_rue_teinturiers.jpg/500px-Roue_rue_teinturiers.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Roue_rue_teinturiers.jpg",
+   "auteur": "Véronique PAGNIER",
+   "licence": "CC BY-SA 3.0"
+  },
   "eu-bagno-di-romagna-1412": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Piazza_Ricasoli_e_Santa_Maria_Assunta_%28Bagno_di_Romagna%29.jpg/500px-Piazza_Ricasoli_e_Santa_Maria_Assunta_%28Bagno_di_Romagna%29.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Piazza_Ricasoli_e_Santa_Maria_Assunta_(Bagno_di_Romagna).jpg",
@@ -873,10 +891,10 @@
    "licence": "CC BY-SA 3.0"
   },
   "eu-betania-1991": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Iglesia_del_Santuario_de_la_Virgen_de_Betania.jpg/500px-Iglesia_del_Santuario_de_la_Virgen_de_Betania.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Iglesia_del_Santuario_de_la_Virgen_de_Betania.jpg",
-   "auteur": "María Auxiliadora Ramírez Prato",
-   "licence": "CC BY-SA 3.0"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Santuario_de_Betania_Virgen.jpg/500px-Santuario_de_Betania_Virgen.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Santuario_de_Betania_Virgen.jpg",
+   "auteur": "RodolfoBarboza",
+   "licence": "CC BY-SA 4.0"
   },
   "eu-blanot-1331": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Procession_Blanot2.jpg/500px-Procession_Blanot2.jpg",
@@ -963,10 +981,10 @@
    "licence": "CC BY-SA 3.0"
   },
   "eu-faverney-1608": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/2024-10_-_Faverney_-_02.jpg/500px-2024-10_-_Faverney_-_02.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:2024-10_-_Faverney_-_02.jpg",
-   "auteur": "A.BourgeoisP",
-   "licence": "CC BY 4.0"
+   "src": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Canivet_Faverney.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Canivet_Faverney.jpg",
+   "auteur": "Template:Unknwon",
+   "licence": "Public domain"
   },
   "eu-ferrara-1171": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Ferrara_Duomo_pano.jpg/500px-Ferrara_Duomo_pano.jpg",
@@ -1107,9 +1125,9 @@
    "licence": "CC BY-SA 3.0"
   },
   "eu-scete-400": {
-   "src": "https://upload.wikimedia.org/wikipedia/commons/3/37/Macarius_the_Great.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Macarius_the_Great.jpg",
-   "auteur": "Unknown author Unknown author",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Paolo_Uccello_038.jpg/500px-Paolo_Uccello_038.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Paolo_Uccello_038.jpg",
+   "auteur": "Paolo Uccello",
    "licence": "Public domain"
   },
   "eu-siena-1730": {
@@ -1353,10 +1371,10 @@
    "licence": "Public domain"
   },
   "hildegarde-bingen": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hildegard_von_Bingen.jpg/500px-Hildegard_von_Bingen.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen.jpg",
-   "auteur": "Unknown author Unknown author",
-   "licence": "Public domain"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Hildegard_von_Bingen._Line_engraving_by_W._Marshall_%283x4_cropped%29.jpg/500px-Hildegard_von_Bingen._Line_engraving_by_W._Marshall_%283x4_cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen._Line_engraving_by_W._Marshall_(3x4_cropped).jpg",
+   "auteur": "",
+   "licence": "CC BY 4.0"
   },
   "ignace-antioche": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Hosios_Loukas_%28south_west_chapel%2C_south_side%29_-_Ignatios.jpg/500px-Hosios_Loukas_%28south_west_chapel%2C_south_side%29_-_Ignatios.jpg",
@@ -1689,9 +1707,9 @@
    "licence": "Public domain"
   },
   "laurent-de-rome": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/St._Laurentius_in_Dorfkirche_St._Laurentius_in_Hornstorf.jpg/500px-St._Laurentius_in_Dorfkirche_St._Laurentius_in_Hornstorf.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:St._Laurentius_in_Dorfkirche_St._Laurentius_in_Hornstorf.jpg",
-   "auteur": "Burkhard Mücke",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Statue_on_column_san_lorenzo.jpg/500px-Statue_on_column_san_lorenzo.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Statue_on_column_san_lorenzo.jpg",
+   "auteur": "Livioandronico2013",
    "licence": "CC BY-SA 4.0"
   },
   "laurent-justinien": {
@@ -1941,10 +1959,10 @@
    "licence": "CC BY-SA 3.0"
   },
   "menas": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Tavoletta_paleocristiana_con_san_mena%2C_da_alessandria_d%27egitto.JPG/500px-Tavoletta_paleocristiana_con_san_mena%2C_da_alessandria_d%27egitto.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Tavoletta_paleocristiana_con_san_mena,_da_alessandria_d%27egitto.JPG",
-   "auteur": "sailko",
-   "licence": "CC BY 2.5"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/S.Menas_by_E.Lambardos_%2817th_c.%29.jpg/500px-S.Menas_by_E.Lambardos_%2817th_c.%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:S.Menas_by_E.Lambardos_(17th_c.).jpg",
+   "auteur": "Emmanuel Lambardos",
+   "licence": "Public domain"
   },
   "mere-teresa": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/MotherTeresa_090.jpg/500px-MotherTeresa_090.jpg",
@@ -7701,10 +7719,10 @@
    "licence": "CC BY-SA 3.0"
   },
   "wd-ernest-de-zwiefalten-q3732351": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Ernest_07039.JPG/500px-Ernest_07039.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Ernest_07039.JPG",
-   "auteur": "G.Garitan",
-   "licence": "CC BY-SA 3.0"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Zwiefalten15.jpeg/500px-Zwiefalten15.jpeg",
+   "page": "https://commons.wikimedia.org/wiki/File:Zwiefalten15.jpeg",
+   "auteur": "Effi Schweizer",
+   "licence": "Public domain"
   },
   "wd-eskil-de-tuna-q1091381": {
    "src": "https://upload.wikimedia.org/wikipedia/commons/0/09/Overselo_L1valv4a_detail_%28left%29.jpg",
@@ -10784,12 +10802,6 @@
    "auteur": "El Greco",
    "licence": "Public domain"
   },
-  "wd-illidius-q653804": {
-   "src": "https://upload.wikimedia.org/wikipedia/commons/5/56/Cl-FD_Saint-Eutrope_Saint-Alyre.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Cl-FD_Saint-Eutrope_Saint-Alyre.jpg",
-   "auteur": "Romary",
-   "licence": "CC BY-SA 3.0"
-  },
   "wd-ilya-q335298": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/04668_hires.jpg/500px-04668_hires.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:04668_hires.jpg",
@@ -11840,6 +11852,12 @@
    "auteur": "unbekannter Fotograf (Originalfoto) / Holger Jandt (Foto der Gedenktafel)",
    "licence": "Public domain"
   },
+  "wd-john-bodey-q6222334": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Blessed_John_Bodey.jpg/500px-Blessed_John_Bodey.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blessed_John_Bodey.jpg",
+   "auteur": "Anonymus author of the 18th century",
+   "licence": "Public domain"
+  },
   "wd-john-calybite-q1959875": {
    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Mosaic_of_Saint_John_Calabytes_from_Hosios_Loukas.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Saint_John_Calabytes_from_Hosios_Loukas.jpg",
@@ -12495,9 +12513,9 @@
    "licence": "CC BY-SA 3.0"
   },
   "wd-juliao-nakaura-q3769401": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/First_Japanese_Embassy_to_Europe_1586.png/500px-First_Japanese_Embassy_to_Europe_1586.png",
-   "page": "https://commons.wikimedia.org/wiki/File:First_Japanese_Embassy_to_Europe_1586.png",
-   "auteur": "German 'newspaper' Newe Zeyttung",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/%E4%B8%AD%E6%B5%A6%E3%82%B8%E3%83%A5%E3%83%AA%E3%82%A2%E3%83%B3%E8%82%96%E5%83%8F%E7%94%BB_%E3%82%A2%E3%83%B3%E3%83%96%E3%83%AD%E3%82%B8%E3%82%A2%E3%83%BC%E3%83%8A%E5%9B%B3%E6%9B%B8%E9%A4%A8%E8%94%B5.jpg/500px-%E4%B8%AD%E6%B5%A6%E3%82%B8%E3%83%A5%E3%83%AA%E3%82%A2%E3%83%B3%E8%82%96%E5%83%8F%E7%94%BB_%E3%82%A2%E3%83%B3%E3%83%96%E3%83%AD%E3%82%B8%E3%82%A2%E3%83%BC%E3%83%8A%E5%9B%B3%E6%9B%B8%E9%A4%A8%E8%94%B5.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E6%B5%A6%E3%82%B8%E3%83%A5%E3%83%AA%E3%82%A2%E3%83%B3%E8%82%96%E5%83%8F%E7%94%BB_%E3%82%A2%E3%83%B3%E3%83%96%E3%83%AD%E3%82%B8%E3%82%A2%E3%83%BC%E3%83%8A%E5%9B%B3%E6%9B%B8%E9%A4%A8%E8%94%B5.jpg",
+   "auteur": "小佐々學 撮影",
    "licence": "Public domain"
   },
   "wd-julie-billiart-q259718": {
@@ -14787,9 +14805,9 @@
    "licence": "Public domain"
   },
   "wd-marie-poussepin-q16386": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/La_loca_de_la_casa_-_comedia_en_cuatro_actos_%28IA_lalocadelacasaco00pereiala%29.pdf/page1-500px-La_loca_de_la_casa_-_comedia_en_cuatro_actos_%28IA_lalocadelacasaco00pereiala%29.pdf.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:La_loca_de_la_casa_-_comedia_en_cuatro_actos_(IA_lalocadelacasaco00pereiala).pdf",
-   "auteur": "Benito Pérez Galdós",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Marie_Poussepin.jpeg",
+   "page": "https://commons.wikimedia.org/wiki/File:Marie_Poussepin.jpeg",
+   "auteur": "Unknown author Unknown author",
    "licence": "Public domain"
   },
   "wd-marie-restitute-kafka-q285995": {
@@ -15477,10 +15495,10 @@
    "licence": "Public domain"
   },
   "wd-miquel-baptista-gran-q2060572": {
-   "src": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Altar_Beat_Bonaventura_-_Riudoms_2.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Altar_Beat_Bonaventura_-_Riudoms_2.jpg",
-   "auteur": "Montserrat Gili",
-   "licence": "CC BY-SA 3.0"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Altar_Beat_Bonaventura_-_Riudoms_5.jpg/500px-Altar_Beat_Bonaventura_-_Riudoms_5.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Altar_Beat_Bonaventura_-_Riudoms_5.jpg",
+   "auteur": "Jordi Gili",
+   "licence": "CC BY 4.0"
   },
   "wd-mirin-de-paisley-q726939": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Paisley_Abbey_20120410_door_with_St_Mirin_and_St_Columba.jpg/500px-Paisley_Abbey_20120410_door_with_St_Mirin_and_St_Columba.jpg",
@@ -17781,9 +17799,9 @@
    "licence": "Public domain"
   },
   "wd-rodolphe-acquaviva-q709273": {
-   "src": "https://upload.wikimedia.org/wikipedia/commons/0/08/Rudolf_Acquaviva_und_Gef%C3%A4hrten.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Rudolf_Acquaviva_und_Gef%C3%A4hrten.jpg",
-   "auteur": "Zeitgenössischer Stecher",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Jesuits_at_Akbar%27s_court.jpg/500px-Jesuits_at_Akbar%27s_court.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jesuits_at_Akbar%27s_court.jpg",
+   "auteur": "",
    "licence": "Public domain"
   },
   "wd-rodolphe-de-gabrielli-q680308": {

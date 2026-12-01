@@ -349,7 +349,7 @@
    "en": "town in Russia"
   },
   "Q1049": {
-   "fr": "pays de l'Afrique du Nord-Est indépendant depuis 1956",
+   "fr": "pays d'Afrique de l'Est",
    "en": "country in Northeast Africa"
   },
   "Q1050324": {
@@ -384,7 +384,7 @@
   },
   "Q1055347": {
    "fr": "ancienne freguesia du Portugal",
-   "en": "former civil parish in Portugal"
+   "en": "former civil parish in the municipality of Sertã, Portugal"
   },
   "Q1058186": {
    "fr": "commune française du département de la Seine-Maritime",
@@ -697,7 +697,7 @@
   },
   "Q1123180": {
    "fr": "édifice religieux espagnol",
-   "en": "cathedral in Toledo. Spain"
+   "en": "cathedral in Toledo, Spain"
   },
   "Q1126134": {
    "fr": "église en Pologne",
@@ -1158,7 +1158,7 @@
   },
   "Q122324": {
    "fr": "église à Lviv en Ukraine",
-   "en": "cathedral in Lviv, in western Ukraine"
+   "en": "Roman Catholic archcathedral in Lwów, Ukraine"
   },
   "Q1223508": {
    "fr": "ville de Macédoine du Nord",
@@ -1376,6 +1376,9 @@
   "Q1267413": {
    "fr": "baie du lac Huron (Ontario Canada)",
    "en": "large bay of Lake Huron, Ontario, Canada"
+  },
+  "Q12724062": {
+   "en": "cemetery in Sighetu Marmației, Romania"
   },
   "Q1273": {
    "fr": "région d'Italie",
@@ -1790,7 +1793,7 @@
   },
   "Q13415123": {
    "fr": "région géographique et culturelle du Moyen-Orient",
-   "en": "an area located east of the Mediterranean sea"
+   "en": "area located east of the Mediterranean sea"
   },
   "Q1341516": {
    "fr": "école du quartier de Westminster à Londres",
@@ -1810,9 +1813,6 @@
   "Q13437": {
    "fr": "commune italienne, Campanie",
    "en": "Italian comune"
-  },
-  "Q134392399": {
-   "en": "church of Porta Vigentina, Milan"
   },
   "Q1344789": {
    "fr": "abbaye britannique",
@@ -2124,8 +2124,8 @@
    "en": "Serbian Church historic UNESCO site in Kraljevo, Serbia"
   },
   "Q14314": {
-   "fr": "capitale de la communauté autonome de Galice",
-   "en": "municipality of Galicia, Spain"
+   "fr": "capitale de la Galice",
+   "en": "capital of Galicia, Spain"
   },
   "Q14325": {
    "fr": "comunne d'Espagne dans la Rioja",
@@ -2234,8 +2234,8 @@
    "en": "school of military medicine in Saint Petersburg, Russian Federation"
   },
   "Q1460": {
-   "fr": "île de la mer Méditerranée et région autonome d'Italie",
-   "en": "island in the Mediterranean, region of Italy"
+   "fr": "région autonome d'Italie (île de la mer Méditerranée Q4951156)",
+   "en": "region of Italy (for the island in the Mediterranean Q4951156)"
   },
   "Q1461": {
    "fr": "capitale des Philippines",
@@ -2407,7 +2407,7 @@
   },
   "Q15176": {
    "fr": "région autonome zhuang de la Chine",
-   "en": "Provincial area of China organized in 1958 as an autonomous region for the Zhuang people"
+   "en": "provincial area of China organized in 1958 as an autonomous region for the Zhuang people"
   },
   "Q1519034": {
    "fr": "palais dans Tsarskoïe Selo, en Russie",
@@ -2714,7 +2714,7 @@
   },
   "Q159273": {
    "fr": "capitale de la province d'Arequipa, Pérou",
-   "en": "city of Peru, capital of Arequipa region"
+   "en": "Peruvian city"
   },
   "Q159483": {
    "fr": "camp de concentration nazi",
@@ -2722,7 +2722,7 @@
   },
   "Q1595364": {
    "fr": "monastère ukrainien orthodoxe",
-   "en": "monastery"
+   "en": "monastery in Pochaiv, Ukraine"
   },
   "Q15957": {
    "fr": "commune espagnole",
@@ -3306,7 +3306,7 @@
   },
   "Q173292": {
    "fr": "île d'Italie",
-   "en": "island near Naples"
+   "en": "island near Naples, Italy"
   },
   "Q17329340": {
    "fr": "église de Corfou, Îles Ioniennes (périphérie), en Grèce",
@@ -3664,7 +3664,7 @@
   },
   "Q179948": {
    "fr": "plus grande ville et chef-lieu de l'Alentejo, Portugal",
-   "en": "municipality in Portugal"
+   "en": "municipality in Évora District, Portugal"
   },
   "Q180057": {
    "fr": "ville du comté du Lincolnshire en Grande-Bretagne",
@@ -3762,7 +3762,7 @@
   },
   "Q18287233": {
    "fr": "cité antique de Rome",
-   "en": "capital city and origin of ancient Rome"
+   "en": "ancient city in the Apennine Peninsula; capital city of the Roman Kingdom and Roman Republic as well as at times the Roman Empire; origin of the Roman civilization"
   },
   "Q18288238": {
    "fr": "ville sur la commune de Castagneto Carducci, en Toscane",
@@ -3774,7 +3774,7 @@
   },
   "Q183111": {
    "fr": "ville tchèque",
-   "en": "city in Czechia"
+   "en": "statutory city in Jihlava District, Vysočina Region, the Czech Republic"
   },
   "Q183139": {
    "fr": "kraj (région) de Slovaquie occidentale",
@@ -4027,12 +4027,12 @@
    "en": "city in Argolis, Peloponnese, Greece"
   },
   "Q1899439": {
-   "fr": "édifice religieux catholique à Manille",
+   "fr": "édifice religieux catholique à Manille, Philippines",
    "en": "Roman Catholic parish church in Manila"
   },
   "Q190113": {
    "fr": "ville du Limbourg, en Belgique",
-   "en": "former city and municipality in Limburg, Belgium"
+   "en": "city and former municipality in Limburg, Belgium"
   },
   "Q1903": {
    "fr": "deuxième plus grande ville de Sicile, Italie",
@@ -4083,7 +4083,7 @@
   },
   "Q191133": {
    "fr": "municipalité du Portugal, lieu d'apparition mariale",
-   "en": "freguesia of Portugal"
+   "en": "civil parish in the municipality of Ourém, Portugal"
   },
   "Q191642": {
    "fr": "ville brésilienne de l'État de São Paulo",
@@ -4665,6 +4665,7 @@
    "en": "Roman Catholic cathedral of the archdiocese of Santiago de Compostela in Galicia, Spain"
   },
   "Q2053223": {
+   "fr": "Paroisse d'un village d'Irlande",
    "en": "village in County Galway, Ireland"
   },
   "Q20559": {
@@ -4814,7 +4815,7 @@
   },
   "Q208158": {
    "fr": "municipalité du Portugal",
-   "en": "municipality in Portugal"
+   "en": "municipality in Viana do Castelo District, Portugal"
   },
   "Q208473": {
    "fr": "ville du Sud-Est de la Pologne",
@@ -4834,7 +4835,7 @@
   },
   "Q2090": {
    "fr": "ville d'Allemagne",
-   "en": "city in the German state of Bavaria"
+   "en": "city in Middle Franconia, Bavaria, Germany"
   },
   "Q209344": {
    "fr": "université italienne fondée à Rome en 1303",
@@ -4965,7 +4966,7 @@
   },
   "Q213251": {
    "fr": "municipalité du Portugal",
-   "en": "municipality in Portugal"
+   "en": "municipality in Beja District, Portugal"
   },
   "Q213361": {
    "fr": "zone principale du Pays de Galles (Royaume-Uni)",
@@ -5949,7 +5950,7 @@
   },
   "Q25444": {
    "fr": "municipalité de l'île de Madère, Portugal",
-   "en": "municipality in Madeira, Portugal"
+   "en": "municipality in the Autonomous Region of Madeira, Portugal"
   },
   "Q2548027": {
    "en": "classical name of Homs in Antiquity, from its foundation as a Roman city probably c. 20 BCE until the Muslim conquest of Syria (636)"
@@ -6127,7 +6128,7 @@
   },
   "Q2652880": {
    "fr": "freguesia du Portugal",
-   "en": "civil parish in Vila Pouca de Aguiar"
+   "en": "civil parish in the municipality of Vila Pouca de Aguiar, Portugal"
   },
   "Q265332": {
    "fr": "commune française du département de la Haute-Saône",
@@ -6288,12 +6289,12 @@
    "en": "city and municipality in the province of Seville, Spain"
   },
   "Q2737891": {
-   "fr": "col routier Marocain reliant Marrakech à Ouarzazatr",
+   "fr": "col routier reliant Marrakech à Ouarzazate au Maroc",
    "en": "mountain pass in Morocco"
   },
   "Q273877": {
    "fr": "municipalité du Portugal",
-   "en": "municipality in Portugal"
+   "en": "municipality in Santarém District, Portugal"
   },
   "Q2738834": {
    "fr": "édifice religieux de Salerne, Italie",
@@ -6371,7 +6372,7 @@
    "en": "section of Herzele, Belgium"
   },
   "Q278257": {
-   "en": "county"
+   "en": "county in Hengshui, Hebei province, China"
   },
   "Q2785833": {
    "en": "former minor Roman settlement in Switzerland"
@@ -6583,7 +6584,7 @@
   },
   "Q29": {
    "fr": "pays du sud-ouest de l'Europe",
-   "en": "country in southwestern Europe with territories in Africa"
+   "en": "country in southwestern Europe"
   },
   "Q2900": {
    "fr": "capitale de l'Équateur",
@@ -6719,7 +6720,7 @@
   },
   "Q2967757": {
    "fr": "province romaine",
-   "en": "Roman provincia"
+   "en": "Roman province on Cyprus"
   },
   "Q2971": {
    "fr": "ville d'Allemagne",
@@ -7663,7 +7664,7 @@
    "en": "provincial city of Vietnam"
   },
   "Q36167": {
-   "fr": "Ancienne ville provinciale et chef-lieu du province de Thừa Thiên - Huế, Vietnam.",
+   "fr": "ancienne ville provinciale et chef-lieu de la province de Thừa Thiên - Huế, Vietnam",
    "en": "former provincial city of Thừa Thiên Huế province, Vietnam"
   },
   "Q36188": {
@@ -7700,7 +7701,7 @@
   },
   "Q36433": {
    "fr": "municipalité du Portugal",
-   "en": "municipality in Portugal"
+   "en": "municipality in Porto District, Portugal"
   },
   "Q36471": {
    "fr": "commune italienne en Campanie",
@@ -7957,6 +7958,7 @@
    "en": "minor basilica in Xàtiva, Spain"
   },
   "Q38228379": {
+   "fr": "cimetière en Tchéquie",
    "en": "cemetery in Znojmo"
   },
   "Q3823": {
@@ -8640,7 +8642,7 @@
   },
   "Q45412": {
    "fr": "municipalité du Portugal",
-   "en": "municipality in Portugal"
+   "en": "municipality in Coimbra District, Portugal"
   },
   "Q454125": {
    "fr": "commune française du département du Cantal",
@@ -8648,7 +8650,7 @@
   },
   "Q454875": {
    "fr": "municipalité du Portugal",
-   "en": "municipality in Portugal"
+   "en": "municipality in Porto District, Portugal"
   },
   "Q455458": {
    "fr": "district de Turquie",
@@ -8789,7 +8791,7 @@
   },
   "Q470997": {
    "fr": "université bénédictine",
-   "en": "seminary"
+   "en": "pontifical university associated with the Benedictines"
   },
   "Q47171386": {
    "en": "church building in Vic, Spain"
@@ -8953,7 +8955,7 @@
   },
   "Q485581": {
    "fr": "municipalité du Portugal",
-   "en": "municipality in Portugal"
+   "en": "municipality in Aveiro District, Portugal"
   },
   "Q486490": {
    "fr": "ancienne commune néerlandaise",
@@ -8983,6 +8985,7 @@
    "en": "county in New York, United States"
   },
   "Q4880851": {
+   "fr": "ancienne ville de Galilée",
    "en": "ancient city, biblical location"
   },
   "Q488240": {
@@ -9065,7 +9068,7 @@
   },
   "Q492805": {
    "fr": "localité britannique",
-   "en": "town and civil parish in Hampshire, England"
+   "en": "small town and civil parish in Hampshire, England, United Kingdom"
   },
   "Q492873": {
    "fr": "commune italienne",
@@ -9381,7 +9384,7 @@
   },
   "Q513902": {
    "fr": "église de Braga, Portugal",
-   "en": "cathedral"
+   "en": "cathedral and Catholic parish church in the city of Braga, Portugal"
   },
   "Q513949": {
    "en": "medieval abbey"
@@ -9986,7 +9989,7 @@
   },
   "Q565302": {
    "fr": "municipalité du Portugal",
-   "en": "municipality of Portugal"
+   "en": "municipality in Aveiro District, Portugal"
   },
   "Q5655899": {
    "fr": "bâtiment de la province de Valladolid, Espagne",
@@ -10600,7 +10603,7 @@
   },
   "Q625157": {
    "fr": "municipalité du Portugal",
-   "en": "municipality in Portugal"
+   "en": "municipality in Évora District, Portugal"
   },
   "Q6252": {
    "fr": "ville d'Italie",
@@ -10728,7 +10731,7 @@
    "en": "cathedral in Kraków, Poland"
   },
   "Q6397": {
-   "fr": "ville et commune française (chef-lieu du département du Vaucluse)",
+   "fr": "ville et commune française (chef-lieu du département de Vaucluse)",
    "en": "commune in Vaucluse, France"
   },
   "Q639912": {
@@ -11116,7 +11119,7 @@
   },
   "Q66616": {
    "fr": "capitale économique et plus grande ville de l'État indien du Madhya Pradesh",
-   "en": "city in Madhya Pradesh, India"
+   "en": "Metropolis in Madhya Pradesh, India"
   },
   "Q666180": {
    "fr": "commune française du département du Nord",
@@ -11858,7 +11861,7 @@
   },
   "Q750594": {
    "fr": "municipalité du Portugal",
-   "en": "municipality in Portugal"
+   "en": "municipality in Guarda District, Portugal"
   },
   "Q750772": {
    "fr": "ancienne commune de Frise, Pays-Bas",
@@ -12364,7 +12367,7 @@
   },
   "Q83247": {
    "fr": "municipalité du Portugal",
-   "en": "municipality in Portugal"
+   "en": "municipality in Braga District, Portugal"
   },
   "Q83285": {
    "fr": "ville albanaise dans la préfecture de Durrës",
@@ -12670,7 +12673,7 @@
    "en": "port city on the Mediterranean coast of Egypt"
   },
   "Q8717": {
-   "fr": "ville dans la communauté autonome d'Andalousie en Espagne",
+   "fr": "capitale de la province de Séville et de la communauté autonome d'Andalousie, Espagne",
    "en": "municipality of Andalusia, Spain"
   },
   "Q87263062": {
@@ -13334,7 +13337,7 @@
   },
   "Q995297": {
    "fr": "municipalité du Portugal",
-   "en": "municipality of Portugal"
+   "en": "municipality in Portalegre District, Portugal"
   },
   "Q997404": {
    "fr": "ville de l'oblast de Lviv, Ukraine",
