@@ -2,6 +2,21 @@
  "source": "Wikipédia en français, résumés des articles (CC BY-SA)",
  "note": "Écrit par tools/import-celebrations-wiki.mjs. Pages provisoires : une page écrite dans celebrations.json passe toujours avant.",
  "celebrations": {
+  "bienheureuse-vierge-marie-du-mont-carmel": {
+   "page": {
+    "titre": "Bienheureuse Vierge Marie du Mont Carmel",
+    "texte": [
+     "Le tiers-ordre de la Bienheureuse Vierge Marie du Mont Carmel est une branche de l'ordre des Carmes de l'Ancienne Observance. Cet branche laïque a été fondée en 1476 par la bulle du pape Sixte IV. Cet ordre est connu pour sa dévotion à la Vierge Marie sous l'appellation de Notre-Dame du Mont-Carmel."
+    ],
+    "sources": [
+     {
+      "titre": "Wikipédia — Tiers-ordre de la Bienheureuse Vierge Marie du Mont Carmel",
+      "url": "https://fr.wikipedia.org/wiki/Tiers-ordre_de_la_Bienheureuse_Vierge_Marie_du_Mont_Carmel"
+     }
+    ],
+    "auto": true
+   }
+  },
   "ste-anne-et-s-joachim-parents-de-la-vierge-marie": {
    "page": {
     "titre": "Ste Anne et S. Joachim, parents de la Vierge Marie Mémoire",
