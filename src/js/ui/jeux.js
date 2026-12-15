@@ -8,6 +8,7 @@ import { portraitOf } from '../portrait.js';
 import { buildCountryIndex } from '../query.js';
 import { fill, h } from './dom.js';
 import { emblemSvg } from '../emblems.js';
+import { insigneSvg } from './insignes.js';
 
 /** Questions par partie de quiz. */
 const QUESTIONS_PAR_PARTIE = 10;
@@ -65,7 +66,29 @@ export class JeuxPanel {
       quiChoix: () => this.quiChoix(),
       qui: () => this.quiVue(),
     };
-    fill(this.root, [(vues[this.ecran] || vues.accueil)()]);
+    fill(this.root, [(vues[this.ecran] || vues.accueil)(), this.fete ? this.feteVue() : null]);
+  }
+
+  /** Compte les points d'une partie ; un palier franchi se fête. */
+  gagner(points, jeu) {
+    const r = ajouterPoints(points, jeu);
+    if (r.apres > r.avant) this.fete = r.apres;
+    return r;
+  }
+
+  /** La fête d'un palier franchi : l'insigne gagné, en grand. */
+  feteVue() {
+    const numero = this.fete;
+    const nom = PALIERS[numero - 1]?.nom || t('jeux.palier', { n: numero });
+    const fermer = () => { this.fete = null; this.render(); };
+    return h('div', { class: 'jeux__fete', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('jeux.debloque'),
+      onclick: (e) => { if (e.target === e.currentTarget) fermer(); } },
+    h('div', { class: 'jeux__fete-boite' },
+      h('div', { class: 'jeux__fete-rayons', 'aria-hidden': 'true' }),
+      insigneSvg(numero - 1, { taille: 132, titre: nom }),
+      h('p', { class: 'jeux__fete-titre', text: t('jeux.debloque') }),
+      h('p', { class: 'jeux__fete-nom', text: nom }),
+      h('button', { class: 'btn btn--primary', type: 'button', text: t('jeux.continuer'), onclick: fermer })));
   }
 
   // -- l'accueil : le palier, puis les trois jeux ------------------------------
@@ -75,36 +98,59 @@ export class JeuxPanel {
     const p = palierDe(points);
     const avance = p.suivant ? (points - p.seuil) / (p.suivant.seuil - p.seuil) : 1;
     return h('div', { class: 'jeux__palier' },
-      h('p', { class: 'jeux__palier-nom', text: p.nom }),
-      h('p', { class: 'jeux__palier-points', text: t('jeux.points', { n: points }) }),
-      h('div', { class: 'jeux__barre', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100',
-        'aria-valuenow': String(Math.round(avance * 100)) },
-      h('span', { style: `width: ${Math.round(avance * 100)}%` })),
-      h('p', { class: 'field__hint', text: p.suivant
-        ? t('jeux.prochain', { nom: p.suivant.nom, n: p.suivant.seuil - points })
-        : t('jeux.dernier') }));
+      h('div', { class: 'jeux__palier-insigne' }, insigneSvg(p.numero - 1, { taille: 96, titre: p.nom })),
+      h('div', { class: 'jeux__palier-texte' },
+        h('p', { class: 'jeux__palier-nom', text: p.nom }),
+        h('p', { class: 'jeux__palier-points', text: t('jeux.points', { n: points }) }),
+        h('div', { class: 'jeux__barre', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100',
+          'aria-valuenow': String(Math.round(avance * 100)) },
+        h('span', { style: `width: ${Math.max(3, Math.round(avance * 100))}%` })),
+        h('p', { class: 'field__hint', text: p.suivant
+          ? t('jeux.prochain', { nom: p.suivant.nom, n: p.suivant.seuil - points })
+          : t('jeux.dernier') })),
+      // Le prochain insigne, en attente : c'est lui qu'on vient chercher.
+      p.suivant ? h('div', { class: 'jeux__palier-suivant' },
+        insigneSvg(p.numero, { gagne: false, taille: 56, titre: p.suivant.nom }),
+        h('span', { text: t('jeux.prochainInsigne') })) : null);
+  }
+
+  /** Tous les insignes : ceux qu'on a, ceux qui attendent. */
+  collection() {
+    const { points } = lirePoints();
+    const atteint = palierDe(points).numero;
+    return h('section', { class: 'jeux__collection' },
+      h('h3', { class: 'jeux__collection-titre', text: t('jeux.collection', { n: atteint, total: PALIERS.length }) }),
+      h('ol', { class: 'jeux__insignes' }, ...PALIERS.map((pal, i) => {
+        const gagne = i < atteint;
+        const nom = pal.nom || t('jeux.palier', { n: i + 1 });
+        return h('li', { class: `jeux__insigne${gagne ? ' is-gagne' : ''}${i === atteint ? ' is-prochain' : ''}`,
+          title: gagne ? nom : `${nom} — ${t('jeux.points', { n: pal.seuil })}` },
+        insigneSvg(i, { gagne, taille: 54, titre: nom }),
+        h('span', { class: 'jeux__insigne-nom', text: nom }),
+        h('span', { class: 'jeux__insigne-seuil', text: gagne ? '✓' : t('jeux.points', { n: pal.seuil }) }));
+      })));
   }
 
   accueil() {
-    const jeu = (cle, glyphe, ecran) => h('button', {
-      class: 'menu__item jeux__jeu', type: 'button', onclick: () => this.aller(ecran),
-    },
-    h('span', { class: 'menu__glyph', 'aria-hidden': 'true', text: glyphe }),
-    h('span', { class: 'menu__label' },
-      h('span', { class: 'menu__name', text: t(`jeux.${cle}.titre`) }),
-      h('span', { class: 'menu__hint', text: t(`jeux.${cle}.hint`) })),
-    h('span', { class: 'menu__chevron', 'aria-hidden': 'true', text: '›' }));
-    return h('div', {},
+    const { jeux } = lirePoints();
+    const jeu = (cle, ecran) => {
+      const st = jeux[cle];
+      return h('button', { class: `jeux__jeu jeux__jeu--${cle}`, type: 'button', onclick: () => this.aller(ecran) },
+        h('span', { class: 'jeux__jeu-image', 'aria-hidden': 'true' }, pictoJeu(cle)),
+        h('span', { class: 'jeux__jeu-nom', text: t(`jeux.${cle}.titre`) }),
+        h('span', { class: 'jeux__jeu-hint', text: t(`jeux.${cle}.hint`) }),
+        h('span', { class: 'jeux__jeu-stats', text: st?.parties
+          ? `${t('jeux.meilleur', { n: st.meilleur })} · ${t('jeux.nbParties', { n: st.parties })}`
+          : t('jeux.jamaisJoue') }),
+        h('span', { class: 'jeux__jeu-go', text: `${st?.parties ? t('jeux.rejouerCourt') : t('jeux.jouer')} ›` }));
+    };
+    return h('div', { class: 'jeux__accueil' },
       this.palierBloc(),
-      h('nav', { class: 'menu' },
-        jeu('quiz', '?', 'quizChoix'),
-        jeu('chaine', '⛓', 'chaineChoix'),
-        jeu('qui', '👤', 'quiChoix')),
-      h('details', { class: 'jeux__paliers' },
-        h('summary', { text: t('jeux.tousPaliers') }),
-        h('ol', {}, ...PALIERS.map((p, i) => h('li', {
-          text: `${p.nom || t('jeux.palier', { n: i + 1 })} — ${t('jeux.points', { n: p.seuil })}`,
-        })))));
+      h('nav', { class: 'jeux__jeux' },
+        jeu('quiz', 'quizChoix'),
+        jeu('chaine', 'chaineChoix'),
+        jeu('qui', 'quiChoix')),
+      this.collection());
   }
 
   retour() {
@@ -232,7 +278,7 @@ export class JeuxPanel {
 
   finQuiz() {
     const p = this.partie;
-    if (!p.compte) { p.compte = true; ajouterPoints(p.points); }
+    if (!p.compte) { p.compte = true; this.gagner(p.points, 'quiz'); }
     return h('div', { class: 'jeux__fin' },
       h('p', { class: 'jeux__question', text: t('jeux.fin', { b: p.bonnes, n: p.questions.length }) }),
       h('p', { text: t('jeux.gagnes', { n: p.points }) }),
@@ -276,8 +322,8 @@ export class JeuxPanel {
       if (gagne) {
         const gain = Math.max(1, c.n * 2 + restants * 2 - c.indices * 3);
         c.gain = gain;
-        ajouterPoints(gain);
-      }
+        this.gagner(gain, 'chaine');
+      } else this.gagner(0, 'chaine');
       this.render();
     };
     const avancer = (s) => {
@@ -428,7 +474,7 @@ export class JeuxPanel {
 
     const finir = (gagne) => {
       q.fini = gagne ? 'gagne' : 'perdu';
-      if (gagne) { q.gain = valeur; ajouterPoints(valeur); }
+      if (gagne) { q.gain = valeur; this.gagner(valeur, 'qui'); } else this.gagner(0, 'qui');
       this.render();
     };
     // Une question : la réponse vient du saint secret, et l'on garde les
@@ -530,3 +576,19 @@ export class JeuxPanel {
         h('button', { class: 'btn btn--ghost', type: 'button', text: t('jeux.abandonner'), onclick: () => finir(false) })));
   }
 }
+
+/** L'illustration de chaque jeu, en SVG : une bulle de question, des maillons, une silhouette. */
+const PICTOS = {
+  quiz: '<circle cx="32" cy="30" r="20" fill="currentColor" opacity=".14"/><path d="M14 16h36a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H30l-10 8v-8h-6a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M26.5 26.5a5.5 5.5 0 1 1 8.4 4.7c-1.6 1-2.9 2.1-2.9 4.1v1" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="32" cy="41.5" r="2.2" fill="currentColor"/>',
+  chaine: '<circle cx="32" cy="32" r="22" fill="currentColor" opacity=".14"/><rect x="7" y="24" width="28" height="16" rx="8" fill="none" stroke="currentColor" stroke-width="3.6"/><rect x="29" y="24" width="28" height="16" rx="8" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M29 32h6" stroke="currentColor" stroke-width="3.6"/>',
+  qui: '<circle cx="32" cy="32" r="22" fill="currentColor" opacity=".14"/><circle cx="30" cy="25" r="9" fill="currentColor"/><path d="M13 52c1.5-10 8.4-15 17-15s15.5 5 17 15Z" fill="currentColor"/><circle cx="47" cy="17" r="9" fill="#fffaf2" stroke="currentColor" stroke-width="2.6"/><path d="M44 14.6a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1-1.4 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="47" cy="22" r="1.3" fill="currentColor"/>',
+};
+function pictoJeu(cle) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 64 64');
+  svg.setAttribute('width', '72');
+  svg.setAttribute('height', '72');
+  svg.innerHTML = PICTOS[cle] || '';
+  return svg;
+}
+

@@ -2641,27 +2641,6 @@ a.btn {
 .panel.is-plein .jeux__palier-nom { font-size: clamp(1.4rem, 1rem + 1.5vw, 2.2rem); }
 .panel.is-plein .jeux__palier-points { font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem); }
 .panel.is-plein .jeux__barre { height: 0.8rem; }
-.panel.is-plein .menu {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: clamp(0.6rem, 1.5vw, 1.2rem);
-  margin: 0;
-}
-.panel.is-plein .jeux__jeu {
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-height: clamp(8rem, 28vh, 16rem);
-  padding: 1.2rem;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  box-shadow: var(--shadow);
-}
-.panel.is-plein .jeux__jeu .menu__glyph { width: 3.6rem; height: 3.6rem; font-size: 1.8rem; }
-.panel.is-plein .jeux__jeu .menu__label { align-items: center; }
-.panel.is-plein .jeux__jeu .menu__name { font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem); }
-.panel.is-plein .jeux__jeu .menu__hint { font-size: 0.95rem; }
-.panel.is-plein .jeux__jeu .menu__chevron { display: none; }
 .panel.is-plein .jeux__paliers { font-size: 1rem; }
 
 /* Les parties : tout se lit de loin, et les réponses se partagent la largeur. */
@@ -2765,3 +2744,124 @@ a.btn {
 .panel.is-plein .panel__body:has(.bible) { padding: 0.5rem; }
 .daily__ange .daily__page-glyphe { background: #3c5a8a; }
 .daily__page-sous-titre { font-style: italic; color: var(--ink-soft); }
+
+/* ------------------------------------------------ Jeux : l'accueil, refait */
+.jeux__accueil { display: grid; gap: clamp(1rem, 2.4vw, 1.6rem); }
+
+/* Le palier : l'insigne gagné, la progression, et le prochain qui attend. */
+.jeux .jeux__palier {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.6rem);
+  padding: clamp(1rem, 2.4vw, 1.6rem);
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 1.6);
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--miracle) 14%, transparent), transparent 60%),
+    var(--panel);
+  box-shadow: var(--shadow);
+}
+.jeux__palier-insigne { filter: drop-shadow(0 6px 10px rgb(0 0 0 / 18%)); animation: jeux-flotte 4s ease-in-out infinite; }
+.jeux__palier-texte { display: grid; gap: 0.35rem; min-width: 0; }
+.jeux__palier-texte p { margin: 0; }
+.jeux .jeux__palier-nom { font-family: var(--font); font-size: clamp(1.3rem, 1rem + 1.4vw, 2rem); }
+.jeux .jeux__barre { height: 0.75rem; background: var(--land); border-radius: 999px; overflow: hidden; }
+.jeux .jeux__barre > span {
+  background: linear-gradient(90deg, var(--miracle), #e9c46a, var(--miracle));
+  background-size: 200% 100%;
+  animation: jeux-brille 3s linear infinite;
+}
+.jeux__palier-suivant { display: grid; justify-items: center; gap: 0.2rem; font-size: 0.75rem; color: var(--ink-soft); text-align: center; }
+
+/* Les trois jeux : de grandes tuiles, une illustration, et ce qu'on y a fait. */
+.jeux__jeux { display: grid; gap: clamp(0.7rem, 1.6vw, 1.1rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.jeux__jeu {
+  --teinte: var(--accent);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1.2rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 1.6);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--teinte) 9%, var(--panel)), var(--panel) 55%);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.jeux__jeu:hover, .jeux__jeu:focus-visible { transform: translateY(-3px); border-color: var(--teinte); box-shadow: 0 10px 24px rgb(0 0 0 / 14%); outline: none; }
+.jeux__jeu:hover .jeux__jeu-image { transform: scale(1.08) rotate(-3deg); }
+.jeux__jeu--quiz { --teinte: #b3263a; }
+.jeux__jeu--chaine { --teinte: #a8791f; }
+.jeux__jeu--qui { --teinte: #3c5a8a; }
+.jeux__jeu-image { color: var(--teinte); transition: transform 200ms ease; }
+.jeux__jeu-nom { font-family: var(--font); font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); }
+.jeux__jeu-hint { font-size: 0.88rem; color: var(--ink-soft); }
+.jeux__jeu-stats { font-size: 0.8rem; color: var(--ink-soft); padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--land); }
+.jeux__jeu-go {
+  margin-top: 0.3rem; padding: 0.45rem 1.2rem; border-radius: 999px;
+  background: var(--teinte); color: #fffaf2; font-weight: 600; font-size: 0.92rem;
+}
+
+/* La collection : tous les insignes, gagnés en couleur, les autres en attente. */
+.jeux__collection { display: grid; gap: 0.6rem; }
+.jeux__collection-titre { margin: 0; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); font-weight: 600; }
+.jeux__insignes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); }
+.jeux__insigne {
+  display: grid; justify-items: center; gap: 0.15rem; padding: 0.6rem 0.3rem;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+  text-align: center;
+}
+.jeux__insigne.is-gagne { border-color: color-mix(in srgb, var(--miracle) 45%, var(--line)); }
+.jeux__insigne.is-prochain { border-style: dashed; border-color: var(--miracle); }
+.jeux__insigne.is-prochain svg { animation: jeux-attend 2.4s ease-in-out infinite; }
+.jeux__insigne-nom { font-size: 0.78rem; font-weight: 600; }
+.jeux__insigne-seuil { font-size: 0.7rem; color: var(--ink-soft); }
+.jeux__insigne.is-gagne .jeux__insigne-seuil { color: var(--lieu-ink); font-weight: 700; }
+
+/* La fête d'un palier franchi. */
+.jeux__fete { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: rgb(20 14 8 / 55%); animation: jeux-apparait 200ms ease; }
+.jeux__fete-boite {
+  position: relative; overflow: hidden; display: grid; justify-items: center; gap: 0.4rem;
+  width: min(22rem, 100%); padding: 1.8rem 1.4rem 1.4rem; border-radius: 22px;
+  background: var(--panel); border: 1px solid var(--line); box-shadow: 0 20px 50px rgb(0 0 0 / 30%); text-align: center;
+}
+.jeux__fete-boite > :not(.jeux__fete-rayons) { position: relative; }
+.jeux__fete-rayons {
+  position: absolute; inset: -50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--miracle) 22%, transparent) 0 10deg, transparent 10deg 20deg);
+  animation: jeux-tourne 14s linear infinite;
+}
+.jeux__fete svg { animation: jeux-gagne 700ms cubic-bezier(.2, 1.6, .4, 1) both; filter: drop-shadow(0 8px 14px rgb(0 0 0 / 25%)); }
+.jeux__fete-titre { margin: 0.4rem 0 0; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--miracle); font-weight: 700; }
+.jeux__fete-nom { margin: 0 0 0.6rem; font-family: var(--font); font-size: 1.7rem; }
+
+@keyframes jeux-flotte { 50% { transform: translateY(-4px); } }
+@keyframes jeux-brille { to { background-position: -200% 0; } }
+@keyframes jeux-attend { 50% { transform: scale(1.06); } }
+@keyframes jeux-apparait { from { opacity: 0; } }
+@keyframes jeux-tourne { to { transform: rotate(360deg); } }
+@keyframes jeux-gagne { from { transform: scale(0.2) rotate(-25deg); opacity: 0; } }
+
+@media (max-width: 30rem) {
+  .jeux .jeux__palier { grid-template-columns: auto 1fr; }
+  .jeux__palier-suivant { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jeux__palier-insigne, .jeux .jeux__barre > span, .jeux__insigne.is-prochain svg, .jeux__fete-rayons, .jeux__fete svg { animation: none; }
+}
+@media (max-width: 34rem) {
+  .jeux__jeu {
+    grid-template-columns: auto 1fr; grid-template-rows: auto auto auto; justify-items: start;
+    text-align: start; column-gap: 0.9rem; row-gap: 0.25rem; padding: 0.9rem 1rem;
+  }
+  .jeux__jeu-image { grid-row: 1 / span 4; align-self: center; }
+  .jeux__jeu-image svg { width: 56px; height: 56px; }
+  .jeux__jeu-go { margin-top: 0.2rem; padding: 0.35rem 1rem; }
+  .jeux__insignes { grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr)); }
+}

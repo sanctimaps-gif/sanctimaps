@@ -491,18 +491,31 @@ const CLE_POINTS = 'sanctimaps.jeux.v1';
 export function lirePoints() {
   try {
     const brut = JSON.parse(localStorage.getItem(CLE_POINTS) || '{}');
-    return { points: Number(brut.points) || 0, parties: Number(brut.parties) || 0 };
+    return { points: Number(brut.points) || 0, parties: Number(brut.parties) || 0, jeux: brut.jeux || {} };
   } catch {
-    return { points: 0, parties: 0 };
+    return { points: 0, parties: 0, jeux: {} };
   }
 }
 
-export function ajouterPoints(n) {
+/**
+ * Ajoute les points d'une partie, et garde pour chaque jeu son meilleur score
+ * et le nombre de parties. Rend aussi le palier d'avant et celui d'après : un
+ * palier franchi se fête.
+ */
+export function ajouterPoints(n, jeu = null) {
   const etat = lirePoints();
-  etat.points += Math.max(0, Math.round(n));
+  const avant = palierDe(etat.points).numero;
+  const gain = Math.max(0, Math.round(n));
+  etat.points += gain;
   etat.parties += 1;
+  if (jeu) {
+    const j = etat.jeux[jeu] || { meilleur: 0, parties: 0 };
+    j.parties += 1;
+    j.meilleur = Math.max(j.meilleur, gain);
+    etat.jeux[jeu] = j;
+  }
   try { localStorage.setItem(CLE_POINTS, JSON.stringify(etat)); } catch { /* navigation privée */ }
-  return etat;
+  return { ...etat, gain, avant, apres: palierDe(etat.points).numero };
 }
 
 /** Le palier atteint, et ce qui manque pour le suivant. */
