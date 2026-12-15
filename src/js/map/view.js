@@ -1,4 +1,6 @@
-import { TILE_ATTRIBUTION, TILE_URL, getBasemap, onBasemapChange } from '../basemap.js';
+import {
+  TILE_ATTRIBUTION, TILE_ATTRIBUTION_RELAIS, TILE_URL, TILE_URL_RELAIS, getBasemap, onBasemapChange,
+} from '../basemap.js';
 import { t } from '../i18n.js';
 import { emblemOf, emblemParts } from '../emblems.js';
 import { WORLD_SIZE, unproject } from './projection.js';
@@ -523,7 +525,7 @@ export class MapView {
    * dessinés. Sans quoi elle offrirait un zoom qui ne montre plus rien.
    */
   tilesAvailable() {
-    return getBasemap() === 'auto' && this.tileFailures < TILE_GIVE_UP;
+    return getBasemap() === 'auto' && (this.tileFailures < TILE_GIVE_UP || this.tilesLoaded > 0);
   }
 
   /**
@@ -596,8 +598,17 @@ export class MapView {
         node.addEventListener('load', () => {
           node.classList.add('is-loaded');
           this.tileFailures = 0;
+          this.tilesLoaded = (this.tilesLoaded || 0) + 1;
         });
         node.addEventListener('error', () => {
+          // D'abord le relais : la même tuile, chez un autre serveur.
+          if (!node.dataset.relais) {
+            node.dataset.relais = '1';
+            node.setAttributeNS('http://www.w3.org/1999/xlink', 'href',
+              TILE_URL_RELAIS.replace('{z}', z).replace('{x}', i).replace('{y}', j));
+            if (this.attribution) this.attribution.textContent = TILE_ATTRIBUTION_RELAIS;
+            return;
+          }
           node.remove();
           this.tiles.delete(key);
           this.tileFailures += 1;
@@ -605,7 +616,9 @@ export class MapView {
           // revenir en tout point à l'état sans tuiles : les villages
           // reparaissent, et le zoom se resserre là où il a encore de quoi
           // montrer quelque chose.
-          if (this.tileFailures === TILE_GIVE_UP) this.giveUpTiles();
+          // Un fond qui a déjà répondu n'est pas abandonné pour quelques refus :
+          // la tuile sera redemandée au prochain déplacement.
+          if (this.tileFailures === TILE_GIVE_UP && !this.tilesLoaded) this.giveUpTiles();
         });
         node.setAttributeNS('http://www.w3.org/1999/xlink', 'href',
           TILE_URL.replace('{z}', z).replace('{x}', i).replace('{y}', j));

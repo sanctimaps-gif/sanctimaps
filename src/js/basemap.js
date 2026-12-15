@@ -27,6 +27,16 @@ export const MODES = ['auto', 'off'];
 export const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 export const TILE_ATTRIBUTION = '© OpenStreetMap';
 
+/**
+ * Le relais : quand une tuile d'OpenStreetMap ne vient pas — son serveur
+ * freine qui demande beaucoup à la fois, pendant un zoom ou un film du studio
+ * —, elle est redemandée ici, au même dessin des données OpenStreetMap, servi
+ * par CARTO. Sans relais, quelques refus d'affilée faisaient renoncer au fond
+ * pour toute la session, et la carte restait un aplat.
+ */
+export const TILE_URL_RELAIS = 'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png';
+export const TILE_ATTRIBUTION_RELAIS = '© OpenStreetMap · © CARTO';
+
 function read() {
   try {
     const stored = localStorage.getItem(KEY);
