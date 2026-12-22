@@ -38,7 +38,7 @@
  * En changer efface l'ancien à l'activation : c'est la seule façon sûre de se
  * débarrasser d'un cache dont on soupçonne le contenu.
  */
-const CACHE = 'sanctimaps-v2';
+const CACHE = 'sanctimaps-v3';
 
 /** La coquille : de quoi ouvrir la carte quand le réseau manque dès l'abord. */
 const COQUILLE = [
@@ -141,6 +141,59 @@ async function annoncerLeJour() {
 self.addEventListener('periodicsync', (event) => {
   if (event.tag !== TAG_QUOTIDIEN) return;
   event.waitUntil(annoncerLeJour());
+});
+
+// ---------------------------------------------------------------------------
+// Les notifications Push, envoyées par le serveur
+// ---------------------------------------------------------------------------
+
+/**
+ * Un message du serveur des notifications (serveur-push/worker.js), même
+ * application fermée : c'est le navigateur, ou iOS, qui réveille ce fichier.
+ *
+ * Toute notification Push DOIT s'afficher : Safari et Chrome retirent
+ * l'abonnement d'un site qui en reçoit sans rien montrer. Un message illisible
+ * s'affiche donc quand même, avec un texte par défaut.
+ */
+self.addEventListener('push', (event) => {
+  let message = {};
+  try {
+    message = event.data ? event.data.json() : {};
+  } catch {
+    message = { body: event.data ? event.data.text() : '' };
+  }
+  const titre = message.title || 'SanctiMaps';
+  event.waitUntil(self.registration.showNotification(titre, {
+    body: message.body || 'Le saint du jour vous attend.',
+    icon: './icons/icon-192.png',
+    badge: './icons/icon-192.png',
+    tag: message.tag || undefined,
+    data: { url: message.url || './' },
+  }));
+});
+
+/**
+ * Le navigateur a renouvelé l'abonnement (clés tournées, abonnement expiré) :
+ * on se réabonne avec la même clé, et l'on prévient le serveur, sans attendre
+ * que l'application soit rouverte.
+ */
+self.addEventListener('pushsubscriptionchange', (event) => {
+  event.waitUntil((async () => {
+    let config = {};
+    try { config = await (await fetch('./push-config.json', { cache: 'no-cache' })).json(); } catch { return; }
+    if (!config.api || !config.vapidPublicKey) return;
+    const brut = atob(config.vapidPublicKey.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (config.vapidPublicKey.length % 4)) % 4));
+    const cle = Uint8Array.from(brut, (c) => c.charCodeAt(0));
+    const nouvel = event.newSubscription
+      || await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: cle });
+    const api = config.api.replace(/\/+$/, '');
+    if (event.oldSubscription?.endpoint) {
+      await fetch(`${api}/desabonnement`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ endpoint: event.oldSubscription.endpoint }) }).catch(() => undefined);
+    }
+    await fetch(`${api}/abonnement`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription: nouvel.toJSON() }) }).catch(() => undefined);
+  })());
 });
 
 // Une notification se clique : elle doit ouvrir le jour qu'elle annonce, et

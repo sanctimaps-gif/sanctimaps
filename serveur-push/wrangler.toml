@@ -1,0 +1,26 @@
+# Le serveur des notifications de SanctiMaps (Cloudflare Worker).
+# Mode d'emploi complet : serveur-push/README.md
+name = "sanctimaps-push"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# Chaque heure, à la 2e minute : le saint du jour, à l'heure choisie par chacun.
+[triggers]
+crons = ["2 * * * *"]
+
+[vars]
+SITE_URL = "https://sanctimaps.fr/"
+ALLOWED_ORIGINS = "https://sanctimaps.fr,https://www.sanctimaps.fr,https://sanctimaps-gif.github.io"
+VAPID_SUBJECT = "https://sanctimaps.fr"
+
+# L'espace des abonnements. Créez-le avec :
+#   npx wrangler kv namespace create SUBS
+# puis remplacez l'identifiant ci-dessous par celui qu'il affiche.
+[[kv_namespaces]]
+binding = "SUBS"
+id = "REMPLACER_PAR_L_ID_DU_KV"
+
+# Secrets (jamais dans ce fichier) :
+#   npx wrangler secret put VAPID_PUBLIC_KEY
+#   npx wrangler secret put VAPID_PRIVATE_KEY
+#   npx wrangler secret put ADMIN_TOKEN

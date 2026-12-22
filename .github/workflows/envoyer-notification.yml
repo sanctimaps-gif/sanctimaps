@@ -1,0 +1,44 @@
+# Envoie une notification à tous les téléphones abonnés, à tout moment — même
+# application fermée. À lancer depuis l'onglet « Actions » du dépôt (aussi
+# depuis l'application GitHub sur le téléphone).
+#
+# Secrets du dépôt à créer une fois (Settings → Secrets and variables → Actions) :
+#   PUSH_API_URL      l'adresse du serveur (https://sanctimaps-push.<compte>.workers.dev)
+#   PUSH_ADMIN_TOKEN  le mot de passe d'administration du serveur (ADMIN_TOKEN)
+name: Envoyer une notification
+
+on:
+  workflow_dispatch:
+    inputs:
+      titre:
+        description: "Titre de la notification"
+        required: true
+        default: "SanctiMaps"
+      message:
+        description: "Texte de la notification"
+        required: true
+      lien:
+        description: "Page à ouvrir au toucher (ex. calendrier/25-decembre/), vide pour l'accueil"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Envoyer
+        env:
+          PUSH_API_URL: ${{ secrets.PUSH_API_URL }}
+          PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
+          TITRE: ${{ inputs.titre }}
+          MESSAGE: ${{ inputs.message }}
+          LIEN: ${{ inputs.lien }}
+        run: node tools/envoyer-notification.mjs "$TITRE" "$MESSAGE" "$LIEN"

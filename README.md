@@ -700,6 +700,24 @@ apparitions (le mont Gargan, le Mont-Saint-Michel, Nazareth, Cordoue,
 Fátima…), qui mènent à la carte. Les fiches s'écrivent dans
 `data/anges/anges.json`.
 
+### Les notifications Push, application fermée
+
+Le saint du jour peut arriver à l'heure choisie **même quand l'application est
+fermée**, iPhone compris (iOS 16.4 ou plus récent, application posée sur
+l'écran d'accueil depuis Safari et ouverte depuis son icône) : Paramètres →
+Rappel quotidien → « Notifications sur ce téléphone ». La demande d'autorisation
+ne part qu'après un toucher ; sur iPhone dans Safari, la partie explique d'abord
+comment poser l'application sur l'écran d'accueil.
+
+Il y faut un petit serveur, puisque le site est statique : un Cloudflare Worker
+(`serveur-push/`), qui garde les abonnements, envoie le saint du jour chaque
+jour et une notification à tous quand on le décide (atelier « Envoyer une
+notification »). Sa mise en place, les clés VAPID et les secrets sont décrits
+dans `serveur-push/README.md` ; tant que `push-config.json` est vide, la partie
+dit que les notifications ne sont pas encore configurées. Le service worker
+(`sw.js`) affiche chaque message reçu, renouvelle l'abonnement si le navigateur
+le change, et ouvre la page annoncée au toucher.
+
 ### Être prévenu chaque jour
 
 Dans **Paramètres → Rappel quotidien**, quatre chemins — et ils ne valent pas

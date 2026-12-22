@@ -2870,3 +2870,6 @@ a.btn {
   .jeux__jeu-go { margin-top: 0.2rem; padding: 0.35rem 1rem; }
   .jeux__insignes { grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr)); }
 }
+
+/* Les essais de notification : deux boutons côte à côte, qui passent à la ligne. */
+.reminder__essais { display: flex; flex-wrap: wrap; gap: 0.4rem; }

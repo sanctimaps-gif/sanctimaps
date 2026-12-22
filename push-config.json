@@ -1,0 +1,5 @@
+{
+  "note": "Configuration des notifications Push (voir serveur-push/README.md). La clé VAPID publique n'a rien de secret ; la clé privée ne va jamais ici.",
+  "api": "",
+  "vapidPublicKey": ""
+}

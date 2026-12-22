@@ -3,6 +3,7 @@ import {
   etatArrierePlan, onArrierePlanChange,
 } from '../background.js';
 import { buildDailyReminders, downloadCalendar } from '../calendar.js';
+import { activerPush, desactiverPush, essaiPush, etatPush, heurePush } from '../push.js';
 import { formatDay, getLanguage, t } from '../i18n.js';
 import { field, fill, h, select } from './dom.js';
 
@@ -12,6 +13,9 @@ import { field, fill, h, select } from './dom.js';
  * Deux chemins, et ils ne valent pas la même chose — autant le dire plutôt que
  * de laisser croire à une notification qui n'arriverait jamais :
  *
+ * - **Les notifications Push.** Le serveur des notifications (serveur-push/)
+ *   envoie le saint du jour à l'heure choisie, même application fermée — sur
+ *   iPhone aussi, une fois l'application posée sur l'écran d'accueil.
  * - **Le calendrier du téléphone.** C'est celui qui marche vraiment. Le
  *   fichier produit ici contient un événement par jour pourvu, répété tous les
  *   ans, avec une alarme à l'heure choisie ; une fois ajouté, c'est le
@@ -58,9 +62,41 @@ export class ReminderPanel {
     /** Où en est le réveil quotidien ; connu de façon asynchrone. */
     this.fond = 'inconnu';
     this.message = '';
+    /** Où en sont les notifications Push ; connu de façon asynchrone. */
+    this.push = 'nonConfigure';
+    this.pushMessage = '';
     this.render();
     this.watch();
     this.suivreArrierePlan();
+    this.relirePush();
+  }
+
+  async relirePush() {
+    const etat = await etatPush();
+    if (etat !== this.push) { this.push = etat; this.render(); }
+  }
+
+  /** Le toucher sur « Activer » : la demande d'autorisation part dans le geste. */
+  async basculerPush(voulu) {
+    this.pushMessage = '';
+    if (!voulu) {
+      await desactiverPush();
+    } else {
+      const r = await activerPush({ heure: this.state.hour, lang: getLanguage() });
+      if (r === 'serveur') this.pushMessage = t('reminder.pushServer');
+      if (r === 'refuse') this.pushMessage = t('reminder.push.refuse');
+    }
+    this.push = await etatPush();
+    this.render();
+  }
+
+  async essai(delai) {
+    this.pushMessage = t('reminder.pushWait');
+    this.render();
+    const r = await essaiPush(delai);
+    this.pushMessage = r === 'envoye' ? t('reminder.pushTestSent')
+      : r === 'programme' ? t('reminder.pushTestLaterSent') : `${t('reminder.pushTestFailed')} (${r})`;
+    this.render();
   }
 
   /**
@@ -214,8 +250,33 @@ export class ReminderPanel {
           this.state.hour = Number(e.target.value);
           this.state.lastShown = '';
           this.save();
+          // Le serveur doit connaître la nouvelle heure.
+          if (this.push === 'actif') heurePush(this.state.hour, getLanguage()).then((ok) => {
+            if (!ok) { this.pushMessage = t('reminder.pushServer'); this.render(); }
+          });
+          this.render();
         },
       })),
+
+      // Les notifications Push : le seul chemin qui réveille l'application
+      // fermée, sur iPhone compris. Chaque état dit ce qu'il faut faire.
+      h('h3', { class: 'field__label', text: t('reminder.push') }),
+      this.push === 'actif' || this.push === 'possible'
+        ? h('label', { class: 'check' },
+          h('input', {
+            type: 'checkbox',
+            checked: this.push === 'actif',
+            onchange: (e) => this.basculerPush(e.target.checked),
+          }),
+          h('span', { text: t('reminder.pushOn') }))
+        : null,
+      h('p', { class: 'field__hint', text: t(`reminder.push.${this.push}`, { heure: `${String(this.state.hour).padStart(2, '0')}:00` }) }),
+      this.push === 'actif'
+        ? h('div', { class: 'reminder__essais' },
+          h('button', { class: 'btn btn--ghost', type: 'button', text: t('reminder.pushTest'), onclick: () => this.essai(0) }),
+          h('button', { class: 'btn btn--ghost', type: 'button', text: t('reminder.pushTestLater'), onclick: () => this.essai(10) }))
+        : null,
+      this.pushMessage ? h('p', { class: 'notice notice--pending', text: this.pushMessage }) : null,
 
       h('button', {
         class: 'btn btn--primary',
