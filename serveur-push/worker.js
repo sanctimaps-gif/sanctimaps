@@ -177,39 +177,96 @@ async function envoyerEtRanger(entree, message, env) {
 
 const HEURES = [6, 7, 8, 9, 10, 12, 18, 20, 21];
 
-/** L'heure et le jour (« 12-22 ») dans le fuseau de l'abonné. */
+/** L'heure, le jour (« 12-22 ») et la date (« 2026-12-22 ») dans le fuseau de l'abonné. */
 export function heureLocale(fuseau, date = new Date()) {
+  const fmt = (tz) => new Intl.DateTimeFormat('fr-FR', { timeZone: tz, hour: 'numeric', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'long' })
+    .formatToParts(date);
   let parts;
-  try {
-    parts = new Intl.DateTimeFormat('fr-FR', { timeZone: fuseau || 'Europe/Paris', hour: 'numeric', hourCycle: 'h23', month: '2-digit', day: '2-digit' })
-      .formatToParts(date);
-  } catch {
-    parts = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: 'numeric', hourCycle: 'h23', month: '2-digit', day: '2-digit' })
-      .formatToParts(date);
-  }
+  try { parts = fmt(fuseau || 'Europe/Paris'); } catch { parts = fmt('Europe/Paris'); }
   const v = (t) => parts.find((p) => p.type === t)?.value;
-  return { heure: Number(v('hour')), jour: `${v('month')}-${v('day')}` };
+  return { heure: Number(v('hour')), jour: `${v('month')}-${v('day')}`, iso: `${v('year')}-${v('month')}-${v('day')}`, semaine: v('weekday') };
 }
 
-async function calendrier(env, cache) {
-  if (cache.calendrier) return cache.calendrier;
-  const site = env.SITE_URL || 'https://sanctimaps.fr/';
-  const res = await fetch(new URL('data/generated/calendar.json', site), { cf: { cacheTtl: 3600 } });
-  cache.calendrier = res.ok ? await res.json() : {};
-  return cache.calendrier;
+async function lireJson(env, cache, cle, chemin) {
+  if (cle in cache) return cache[cle];
+  try {
+    const res = await fetch(new URL(chemin, env.SITE_URL || 'https://sanctimaps.fr/'), { cf: { cacheTtl: 3600 } });
+    cache[cle] = res.ok ? await res.json() : null;
+  } catch { cache[cle] = null; }
+  return cache[cle];
 }
 
-/** Le message du saint du jour pour un jour donné, ou rien. */
-export function messageDuJour(cal, jour, site = 'https://sanctimaps.fr/') {
-  const entree = cal[jour];
-  const saints = entree?.s || [];
-  if (!saints.length) return null;
-  const noms = saints.slice(0, 3).map((s) => s.n).join(', ');
-  const reste = saints.length - 3;
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const DEGRE = /^(f[êe]te|solennit[ée]|m[ée]moire|m[ée]moire facultative)( du seigneur| de la vierge marie)?$/i;
+
+/** « jeudi 1er octobre » */
+function dateLisible(jour, semaine = '') {
+  const [m, d] = jour.split('-').map(Number);
+  return `${semaine ? `${semaine} ` : ''}${d === 1 ? '1er' : d} ${MOIS[m - 1]}`.trim();
+}
+
+/** « S. Rémi, évêque » → « Saint Rémi, évêque » ; sans « Mémoire facultative ». */
+function joli(titre) {
+  return String(titre || '')
+    .replace(/\s*[.,]?\s*M[ée]moire facultative\.?$/i, '')
+    .replace(/\s*\((?:dimanche|psautier[^)]*)\)/gi, '')
+    .replace(/^Ss\.?\s+/, 'Saints ').replace(/^S\.\s+/, 'Saint ').replace(/^St\s+/, 'Saint ').replace(/^Ste\s+/, 'Sainte ')
+    .replace(/ ; S\.\s+/g, ' ; Saint ').replace(/ et S\.\s+/g, ' et saint ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    // « Sainte Thérèse de l'Enfant-Jésus, vierge » : la qualité reste dans la fiche.
+    .replace(/,\s+(?=[a-zé])[^;]*$/u, '');
+}
+
+/** La célébration de l'AELF, si elle nomme quelque chose (non une simple férie). */
+function celebration(aelf, iso) {
+  const j = aelf?.jours?.[iso];
+  if (!j) return null;
+  const nom = (v) => v && !DEGRE.test(v) && !/^de la f[ée]rie$/i.test(v);
+  const titre = [j.fete, j.jour_liturgique_nom, j.ligne1].find(nom) || '';
+  const degre = j.degre || [j.ligne3, j.ligne2, j.fete].find((v) => v && DEGRE.test(v)) || '';
+  if (!titre || /^(lundi|mardi|mercredi|jeudi|vendredi|samedi)\b/i.test(titre) || /^f[ée]rie/i.test(degre)
+    || /^\d+\s*(?:er|e|ème)?\s+(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)$/i.test(titre)
+    || (/dimanche/i.test(titre) && !degre)) return null;
+  return { titre: joli(titre), degre: degre.replace(/ du Seigneur| de la Vierge Marie/i, ''), seigneur: / du Seigneur/i.test(degre) };
+}
+
+/** Un petit signe en tête du titre, selon ce qu'on fête. */
+function signe(texte, fete) {
+  if (/ange|archange/i.test(texte)) return '👼';
+  if (fete?.seigneur || /nativit|noël|pâques|résurrection|ascension|pentecôte|seigneur|christ|trinité|sacré-c/i.test(texte)) return '✝️';
+  if (/vierge marie|notre-dame|immacul|assomption/i.test(texte)) return '💙';
+  if (fete && /solennit/i.test(fete.degre)) return '✨';
+  return '🕯️';
+}
+
+const mots = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ')
+  .filter((m) => m && !['saint', 'sainte', 'saints', 'bienheureux', 'bienheureuse', 'venerable', 'de', 'du', 'des', 'la', 'le', 'l', 'd', 'et'].includes(m));
+
+/**
+ * La notification du saint du jour : en titre la célébration du jour (AELF)
+ * ou le saint principal (saintsdujour.fr), puis la date, puis les autres
+ * saints fêtés. Rend null si le jour n'a rien.
+ */
+export function messageDuJour(cal, jour, site = 'https://sanctimaps.fr/', { aelf = null, ordre = null, iso = null, semaine = '' } = {}) {
+  const entree = cal?.[jour];
+  const saints = (entree?.s || []).map((s) => s.n);
+  const fete = iso ? celebration(aelf, iso) : null;
+  const principalSdj = ordre?.jours?.[jour]?.[0] || null;
+  const principal = fete?.titre || (principalSdj ? joli(principalSdj) : saints[0]);
+  if (!principal) return null;
+  // Les autres : les saints du corpus que le titre ne nomme pas déjà.
+  const dits = new Set(mots(principal));
+  const autres = saints.filter((n) => { const m = mots(n); return !m.length || !dits.has(m[0]); });
+  const date = dateLisible(jour, semaine);
+  const ligne1 = `${date.charAt(0).toUpperCase()}${date.slice(1)}${fete?.degre ? ` · ${fete.degre}` : ''}`;
+  const ligne2 = autres.length
+    ? `Aussi fêtés : ${autres.slice(0, 3).join(', ')}${autres.length > 4 ? ` et ${autres.length - 3} autres` : autres.length === 4 ? ` et ${autres[3]}` : ''}`
+    : '';
   return {
-    title: 'Saint du jour',
-    body: reste > 0 ? `${noms} — et ${reste} autres` : noms,
-    url: new URL(`calendrier/${entree.u}/`, site).href,
+    title: `${signe(principal, fete)} ${principal}`,
+    body: [ligne1, ligne2].filter(Boolean).join('\n'),
+    url: new URL(entree?.u ? `calendrier/${entree.u}/` : '', site).href,
     tag: `saint-du-jour-${jour}`,
   };
 }
@@ -221,9 +278,13 @@ export async function tourneeDuJour(env, date = new Date()) {
   for (const entree of await tousLesAbonnes(env)) {
     bilan.vus += 1;
     if (entree.quotidien === false) continue;
-    const { heure, jour } = heureLocale(entree.fuseau, date);
+    const { heure, jour, iso, semaine } = heureLocale(entree.fuseau, date);
     if (heure !== (entree.heure ?? 8) || entree.dernierJour === jour) continue;
-    const message = messageDuJour(await calendrier(env, cache), jour, env.SITE_URL);
+    const message = messageDuJour(await lireJson(env, cache, 'cal', 'data/generated/calendar.json'), jour, env.SITE_URL || 'https://sanctimaps.fr/', {
+      aelf: await lireJson(env, cache, 'aelf', 'data/aelf/calendrier.json'),
+      ordre: await lireJson(env, cache, 'ordre', 'data/saintsdujour/ordre.json'),
+      iso, semaine,
+    });
     if (!message) continue;
     const r = await envoyerEtRanger(entree, message, env);
     if (r.ok) {
@@ -305,9 +366,10 @@ export async function repondre(req, env, ctx = { waitUntil: (p) => p }) {
     // Un essai par minute et par abonné : le bouton ne doit pas servir à harceler.
     if (Date.now() - (fiche.dernierEssai || 0) < 60000) return json({ ok: false, erreur: 'patientez une minute entre deux essais' }, 429, entetes);
     await env.SUBS.put(cle, JSON.stringify({ ...fiche, dernierEssai: Date.now() }));
+    const h = String(fiche.heure ?? 8).padStart(2, '0');
     const message = {
-      title: 'SanctiMaps',
-      body: 'Les notifications fonctionnent : vous recevrez le saint du jour, même application fermée.',
+      title: '🔔 Notifications activées',
+      body: `Chaque jour vers ${h}:00, le saint du jour arrivera ici — même application fermée.`,
       url: env.SITE_URL || 'https://sanctimaps.fr/',
       tag: 'essai',
     };

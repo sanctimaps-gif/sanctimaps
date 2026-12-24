@@ -93,9 +93,10 @@ const statuts = new Map(); // endpoint → statut à rendre
 const telephones = new Map();
 globalThis.fetch = async (url, init = {}) => {
   const u = String(url);
-  if (u.endsWith('/data/generated/calendar.json')) {
-    const { jour } = heureLocale('Europe/Paris');
-    return new Response(JSON.stringify({ [jour]: { u: 'aujourdhui', s: [{ n: 'Saint Test' }, { n: 'Sainte Essai' }] } }), { status: 200 });
+  if (u.includes('/data/')) {
+    const { jour } = heureLocale('Europe/Paris', globalThis.__date || new Date());
+    if (u.endsWith('/data/generated/calendar.json')) return new Response(JSON.stringify({ [jour]: { u: 'aujourdhui', s: [{ n: 'Saint Test' }, { n: 'Sainte Essai' }] } }), { status: 200 });
+    return new Response('{}', { status: 200 }); // pas de célébration AELF ni d'ordre ce jour-là
   }
   recus.push({ url: u, init });
   return new Response('', { status: statuts.get(u) ?? 201 });
@@ -135,7 +136,8 @@ console.log('Routes');
   assert.equal(envoi.init.headers.TTL, '86400');
   assert.match(envoi.init.headers.Authorization, /^vapid t=.+, k=/);
   const message = JSON.parse(dechiffrer(envoi.init.body, apple));
-  assert.equal(message.title, 'SanctiMaps');
+  assert.equal(message.title, '🔔 Notifications activées');
+  assert.match(message.body, /08:00/);
   vu('POST /essai envoie au seul téléphone demandé, chiffré et signé (en-têtes TTL, Content-Encoding, Authorization)');
   res = await appel('POST', '/essai', { endpoint: apple.sub.endpoint });
   assert.equal(res.status, 429);
@@ -185,11 +187,13 @@ console.log('Tournée du saint du jour');
   const h8 = heureLocale('Europe/Paris', cible).heure;
   await appel('POST', '/abonnement', { subscription: apple.sub, heure: h8, fuseau: 'Europe/Paris' });
   const avant = recus.length;
+  globalThis.__date = cible;
   let bilan = await tourneeDuJour(env, cible);
   assert.equal(bilan.envoyes, 1);
   const msg = JSON.parse(dechiffrer(recus.at(-1).init.body, apple));
-  assert.equal(msg.title, 'Saint du jour');
-  assert.match(msg.body, /Saint Test, Sainte Essai/);
+  assert.equal(msg.title, '🕯️ Saint Test');
+  assert.match(msg.body, /Aussi fêtés : Sainte Essai/);
+  assert.match(msg.url, /calendrier\/aujourdhui\/$/);
   assert.equal(recus.length - avant, 1, 'l’abonné d’une autre heure n’a rien reçu');
   vu(`le saint du jour part à l’heure de l’abonné (${h8} h, Europe/Paris), et à lui seul`);
   bilan = await tourneeDuJour(env, cible);

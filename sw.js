@@ -124,18 +124,20 @@ async function annoncerLeJour() {
   const saints = entree?.s || [];
   if (!saints.length) return;
 
-  const noms = saints.slice(0, 3).map((s) => s.n).join(', ');
-  const reste = saints.length - 3;
-  await self.registration.showNotification('Saint du jour', {
-    body: reste > 0 ? `${noms} — et ${reste} autres` : noms,
-    icon: './icons/icon-192.png',
-    badge: './icons/icon-192.png',
+  const [premier, ...autres] = saints.map((s) => s.n);
+  const [mois, j] = jour.split('-').map(Number);
+  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const date = `${j === 1 ? '1er' : j} ${MOIS[mois - 1]}`;
+  const suite = autres.length
+    ? `Aussi fêtés : ${autres.slice(0, 3).join(', ')}${autres.length > 4 ? ` et ${autres.length - 3} autres` : autres.length === 4 ? ` et ${autres[3]}` : ''}`
+    : '';
+  // Le même jour ne se réannonce pas : le navigateur peut réveiller deux
+  // fois, et l'étiquette datée fait que la seconde remplace la première.
+  await self.registration.showNotification(`🕯️ ${premier}`, habiller({
+    body: [`Saint du jour · ${date}`, suite].filter(Boolean).join('\n'),
     tag: `${TAG_QUOTIDIEN}-${jour}`,
-    // Le même jour ne se réannonce pas : le navigateur peut réveiller deux
-    // fois, et l'étiquette datée fait que la seconde remplace la première.
-    renotify: false,
-    data: { url: `./calendrier/${entree.u}/`, jour },
-  });
+    url: `./calendrier/${entree.u}/`,
+  }));
 }
 
 self.addEventListener('periodicsync', (event) => {
@@ -146,6 +148,30 @@ self.addEventListener('periodicsync', (event) => {
 // ---------------------------------------------------------------------------
 // Les notifications Push, envoyées par le serveur
 // ---------------------------------------------------------------------------
+
+/**
+ * La présentation commune à toutes les notifications de SanctiMaps.
+ *
+ * Sur iPhone, seuls comptent le titre, le texte et l'icône de l'application
+ * (iOS ignore le reste). Android et les ordinateurs ajoutent la petite icône
+ * monochrome de la barre d'état (une auréole et une croix, en blanc), l'heure,
+ * une vibration discrète et le bouton « Lire ».
+ */
+function habiller({ body, tag, url }) {
+  return {
+    body,
+    icon: './icons/icon-192.png',
+    badge: './icons/badge-96.png',
+    tag: tag || undefined,
+    renotify: false,
+    timestamp: Date.now(),
+    lang: 'fr',
+    dir: 'auto',
+    vibrate: [70, 40, 70],
+    actions: [{ action: 'lire', title: 'Lire' }],
+    data: { url: url || './' },
+  };
+}
 
 /**
  * Un message du serveur des notifications (serveur-push/worker.js), même
@@ -163,13 +189,11 @@ self.addEventListener('push', (event) => {
     message = { body: event.data ? event.data.text() : '' };
   }
   const titre = message.title || 'SanctiMaps';
-  event.waitUntil(self.registration.showNotification(titre, {
+  event.waitUntil(self.registration.showNotification(titre, habiller({
     body: message.body || 'Le saint du jour vous attend.',
-    icon: './icons/icon-192.png',
-    badge: './icons/icon-192.png',
-    tag: message.tag || undefined,
-    data: { url: message.url || './' },
-  }));
+    tag: message.tag,
+    url: message.url,
+  })));
 });
 
 /**

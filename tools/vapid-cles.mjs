@@ -15,6 +15,11 @@ const paire = await webcrypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P
 const jwk = await webcrypto.subtle.exportKey('jwk', paire.privateKey);
 const publique = b64u(await webcrypto.subtle.exportKey('raw', paire.publicKey));
 
+// --json : pour l'atelier de déploiement, qui dépose les clés sans les afficher.
+if (process.argv.includes('--json')) {
+  console.log(JSON.stringify({ publicKey: publique, privateKey: jwk.d }));
+  process.exit(0);
+}
 console.log('Clé publique  (VAPID_PUBLIC_KEY, et "vapidPublicKey" dans push-config.json) :');
 console.log(publique);
 console.log('\nClé privée    (VAPID_PRIVATE_KEY — secret, uniquement sur le serveur) :');

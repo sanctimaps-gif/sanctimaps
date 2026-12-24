@@ -9,10 +9,16 @@
  * argument, l'outil affiche seulement le nombre d'abonnés. Aussi lancé par
  * l'atelier « Envoyer une notification » de GitHub (onglet Actions).
  */
-const api = (process.env.PUSH_API_URL || '').replace(/\/+$/, '');
+import { readFileSync } from 'node:fs';
+
+// L'adresse du serveur : PUSH_API_URL, ou celle que l'atelier de déploiement a
+// écrite dans push-config.json.
+let enConfig = '';
+try { enConfig = JSON.parse(readFileSync(new URL('../push-config.json', import.meta.url), 'utf8')).api || ''; } catch { /* absent */ }
+const api = (process.env.PUSH_API_URL || enConfig).replace(/\/+$/, '');
 const jeton = process.env.PUSH_ADMIN_TOKEN || '';
 if (!api || !jeton) {
-  console.error('PUSH_API_URL et PUSH_ADMIN_TOKEN sont nécessaires (voir serveur-push/README.md).');
+  console.error('Il faut l’adresse du serveur (push-config.json, rempli par l’atelier « Installer les notifications », ou PUSH_API_URL) et PUSH_ADMIN_TOKEN (voir serveur-push/README.md).');
   process.exit(1);
 }
 const [titre, message, lien] = process.argv.slice(2);

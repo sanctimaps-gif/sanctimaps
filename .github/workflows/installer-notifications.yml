@@ -1,0 +1,142 @@
+# Installe (ou met à jour) le serveur des notifications Push sur Cloudflare,
+# sans rien taper sur un ordinateur : il crée l'espace des abonnements, déploie
+# serveur-push/worker.js, fabrique les clés VAPID la première fois et les
+# dépose en secrets chez Cloudflare, puis écrit l'adresse du serveur et la clé
+# publique dans push-config.json et republie le site.
+#
+# Trois secrets du dépôt à créer une fois (Settings → Secrets and variables →
+# Actions → New repository secret) — voir serveur-push/README.md :
+#   CLOUDFLARE_API_TOKEN   un jeton Cloudflare « Edit Cloudflare Workers »
+#   CLOUDFLARE_ACCOUNT_ID  l'identifiant du compte Cloudflare
+#   PUSH_ADMIN_TOKEN       un mot de passe de votre choix, pour envoyer à tous
+#
+# Relancer l'atelier ne change pas les clés (les téléphones restent abonnés) :
+# il redéploie seulement le serveur — à faire après chaque modification de
+# serveur-push/worker.js.
+name: Installer les notifications
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: installer-notifications
+  cancel-in-progress: false
+
+jobs:
+  installer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Vérifier les secrets
+        run: |
+          manque=""
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || manque="$manque CLOUDFLARE_API_TOKEN"
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || manque="$manque CLOUDFLARE_ACCOUNT_ID"
+          [ -n "$PUSH_ADMIN_TOKEN" ] || manque="$manque PUSH_ADMIN_TOKEN"
+          if [ -n "$manque" ]; then
+            echo "::error::Secrets manquants :$manque — voir serveur-push/README.md"
+            exit 1
+          fi
+
+      - name: Vérifier le serveur
+        run: node serveur-push/test.mjs
+
+      - name: Espace des abonnements (KV)
+        working-directory: serveur-push
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@3 kv namespace list > /tmp/kv.json
+          id=$(node -e 'const l=JSON.parse(require("fs").readFileSync("/tmp/kv.json","utf8"));const n=l.find(k=>k.title==="sanctimaps-push-SUBS");process.stdout.write(n?n.id:"")')
+          if [ -z "$id" ]; then
+            npx --yes wrangler@3 kv namespace create SUBS | tee /tmp/kv-create.txt
+            id=$(grep -oE '[0-9a-f]{32}' /tmp/kv-create.txt | head -1)
+          fi
+          [ -n "$id" ] || { echo "::error::Espace KV introuvable"; exit 1; }
+          sed -i "s/REMPLACER_PAR_L_ID_DU_KV/$id/" wrangler.toml
+          echo "Espace des abonnements : $id"
+
+      - name: Déployer le serveur
+        working-directory: serveur-push
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@3 deploy | tee /tmp/deploy.txt
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/deploy.txt | head -1)
+          if [ -z "$url" ]; then
+            echo "::error::Adresse du serveur introuvable. Sur dash.cloudflare.com, ouvrez « Workers & Pages » une fois pour choisir votre sous-domaine workers.dev, puis relancez."
+            exit 1
+          fi
+          echo "PUSH_URL=$url" >> "$GITHUB_ENV"
+          echo "Serveur : $url"
+
+      - name: Clés VAPID et mot de passe
+        working-directory: serveur-push
+        run: |
+          set -euo pipefail
+          sleep 5
+          pub=$(curl -fsS "$PUSH_URL/cle" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(JSON.parse(s).publicKey||""))' || true)
+          if [ -z "$pub" ]; then
+            echo "Première installation : fabrication des clés VAPID."
+            node ../tools/vapid-cles.mjs --json > /tmp/cles.json
+            pub=$(node -e 'process.stdout.write(require("/tmp/cles.json").publicKey)')
+            priv=$(node -e 'process.stdout.write(require("/tmp/cles.json").privateKey)')
+            echo "::add-mask::$priv"
+            printf '%s' "$pub" | npx --yes wrangler@3 secret put VAPID_PUBLIC_KEY
+            printf '%s' "$priv" | npx --yes wrangler@3 secret put VAPID_PRIVATE_KEY
+            rm -f /tmp/cles.json
+          else
+            echo "Clés déjà en place : elles sont gardées."
+          fi
+          printf '%s' "$PUSH_ADMIN_TOKEN" | npx --yes wrangler@3 secret put ADMIN_TOKEN
+          echo "PUSH_PUB=$pub" >> "$GITHUB_ENV"
+
+      - name: Vérifier en ligne
+        run: |
+          set -euo pipefail
+          sleep 8
+          curl -fsS "$PUSH_URL/cle"; echo
+          curl -fsS "$PUSH_URL/etat" -H "Authorization: Bearer $PUSH_ADMIN_TOKEN"; echo
+
+      - name: Brancher le site (push-config.json)
+        run: |
+          set -euo pipefail
+          node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("push-config.json","utf8"));c.api=process.env.PUSH_URL;c.vapidPublicKey=process.env.PUSH_PUB;fs.writeFileSync("push-config.json",JSON.stringify(c,null,2)+"\n")'
+          cat push-config.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add push-config.json
+          if git diff --cached --quiet; then echo "Le site était déjà branché."; exit 0; fi
+          git commit -m "Notifications : le site est branché sur son serveur"
+          git push origin HEAD:${{ github.ref_name }}
+
+      - name: Demander la reconstruction du site
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" && echo "Reconstruction demandée."
+
+      - name: Résumé
+        if: always()
+        run: |
+          {
+            echo '## Notifications'
+            echo "Serveur : ${PUSH_URL:-non déployé}"
+            echo ''
+            echo "Sur l'iPhone : ouvrez SanctiMaps depuis l'écran d'accueil → Paramètres → Rappel quotidien → Notifications sur ce téléphone."
+          } >> "$GITHUB_STEP_SUMMARY"

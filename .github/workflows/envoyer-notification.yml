@@ -2,9 +2,9 @@
 # application fermée. À lancer depuis l'onglet « Actions » du dépôt (aussi
 # depuis l'application GitHub sur le téléphone).
 #
-# Secrets du dépôt à créer une fois (Settings → Secrets and variables → Actions) :
-#   PUSH_API_URL      l'adresse du serveur (https://sanctimaps-push.<compte>.workers.dev)
-#   PUSH_ADMIN_TOKEN  le mot de passe d'administration du serveur (ADMIN_TOKEN)
+# Il faut que l'atelier « Installer les notifications » ait tourné une fois (il
+# écrit l'adresse du serveur dans push-config.json), et le secret du dépôt
+# PUSH_ADMIN_TOKEN (le même mot de passe que pour l'installation).
 name: Envoyer une notification
 
 on:
