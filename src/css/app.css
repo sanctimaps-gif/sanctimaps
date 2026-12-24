@@ -401,8 +401,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Dans le pays ouvert, l'or des saints s'adoucit : il garde la couleur qui
    disait « ici, des saints », sans faire de tout l'écran un aplat orange où
    villes, frontières et repères se perdent. */
-.map-host[data-mode="country"] .country-detail.has-saints { fill: color-mix(in srgb, var(--land-saints) 38%, var(--land)); }
-.map-host[data-mode="country"] .country-detail.is-marked { fill: color-mix(in srgb, var(--land-marque) 38%, var(--land)); }
+/* Seulement sans fond détaillé : avec les tuiles, le pays reste transparent
+   (règle .has-tiles plus bas), sans quoi il les couvrirait d'un aplat. */
+.map-host[data-mode="country"]:not(.has-tiles) .country-detail.has-saints { fill: color-mix(in srgb, var(--land-saints) 38%, var(--land)); }
+.map-host[data-mode="country"]:not(.has-tiles) .country-detail.is-marked { fill: color-mix(in srgb, var(--land-marque) 38%, var(--land)); }
 
 /* ------------------------------------------- Étiquettes et points, non zoomés */
 
