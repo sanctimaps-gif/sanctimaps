@@ -38,7 +38,7 @@
  * En changer efface l'ancien à l'activation : c'est la seule façon sûre de se
  * débarrasser d'un cache dont on soupçonne le contenu.
  */
-const CACHE = 'sanctimaps-v3';
+const CACHE = 'sanctimaps-v4';
 
 /** La coquille : de quoi ouvrir la carte quand le réseau manque dès l'abord. */
 const COQUILLE = [
@@ -262,9 +262,14 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Pages, styles, scripts et données : redemandés au serveur à chaque fois
+  // (une réponse « inchangé » ne coûte presque rien). Sans cela, le navigateur
+  // resservait sa copie jusqu'à dix minutes après une mise à jour du site, et
+  // l'on voyait encore l'ancienne carte.
+  const frais = url.pathname.endsWith('/') || /\.(html|css|js|mjs|json|webmanifest)$/.test(url.pathname);
   event.respondWith((async () => {
     try {
-      const reponse = await fetch(request);
+      const reponse = await fetch(frais ? new Request(url.href, { cache: 'no-cache', credentials: 'same-origin' }) : request);
       if (reponse && reponse.ok && reponse.type === 'basic') {
         const copie = reponse.clone();
         caches.open(CACHE).then((cache) => cache.put(request, copie)).catch(() => undefined);
