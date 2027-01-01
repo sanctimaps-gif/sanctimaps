@@ -785,7 +785,7 @@
   },
   "Q1140434": {
    "fr": "monastère orthodoxe de la mer Blanche",
-   "en": "monastery"
+   "en": "monastery on the Solovetsky Islands, Russia"
   },
   "Q1142152": {
    "fr": "commune française du département du Cher",
@@ -1487,7 +1487,7 @@
   },
   "Q12892": {
    "fr": "commune de Belgique dans la Région flamande",
-   "en": "city and municipality in the Flemish Region of Belgium; capital and largest city of Antwerp Province; third-largest municipality in Belgium by area"
+   "en": "city and municipality in the Flemish Region of Belgium"
   },
   "Q1290986": {
    "en": "monastery in Serbia"
@@ -1941,7 +1941,7 @@
    "en": "district and town in Karabük Province, Turkey"
   },
   "Q1372182": {
-   "fr": "congrégation religieuse catholique pour hommes",
+   "fr": "congrégation religieuse eucharistique catholique du XIXe siècle",
    "en": "Roman Catholic religious order for men"
   },
   "Q1372697": {
@@ -2452,8 +2452,8 @@
    "en": "city in Uruguay"
   },
   "Q1533": {
-   "fr": "capitale et plus grande ville du Venezuela",
-   "en": "capital and largest city of Venezuela"
+   "fr": "capitale et plus grande ville du Venezuela, située le long de la rivière Guaire dans le District de la capitale et l'État de Miranda, avec environ 3,2 millions d'habitants",
+   "en": "capital and largest city of Venezuela, situated along the Guaire River in the Capital District and Miranda State, with approximately 3.2 million inhabitants"
   },
   "Q1537302": {
    "fr": "cathédrale située au Puy-en-Velay en Haute-Loire, en France",
@@ -3227,7 +3227,7 @@
   },
   "Q1717770": {
    "fr": "établissement humain dans le district de Yäşel Üzän, Tatarstan",
-   "en": "human settlement in Yäşel Üzän District, Tatarstan"
+   "en": "village in Zelenodolsky District, Tatarstan, Russia"
   },
   "Q1717939": {
    "fr": "partie de la basilique Saint-Pierre",
@@ -4192,7 +4192,7 @@
    "en": "city and urban gmina of Poland"
   },
   "Q193190": {
-   "fr": "commune de Chypre",
+   "fr": "ville portuaire et commune de Chypre",
    "en": "city in northern Cyprus"
   },
   "Q193193": {
@@ -4705,6 +4705,7 @@
    "en": "chapel in Edinburgh Castle, Scotland"
   },
   "Q2062054": {
+   "fr": "monastère syriaque",
    "en": "Monastery in Iraq"
   },
   "Q2063167": {
@@ -5360,7 +5361,7 @@
    "en": "island in the North Atlantic Ocean"
   },
   "Q229": {
-   "fr": "État souverain situé sur une île de la Méditerranée orientale depuis 1960",
+   "fr": "État souverain situé sur une île de la Méditerranée orientale",
    "en": "country in the Mediterranean Sea"
   },
   "Q22915821": {
@@ -5425,7 +5426,7 @@
   },
   "Q231606": {
    "fr": "cathédrale catholique de Séville (Espagne)",
-   "en": "Catholic Cathedral in Seville (Formerly a Mosque), Spain"
+   "en": "Catholic cathedral in Seville, Spain, formerly a mosque"
   },
   "Q231699": {
    "fr": "édifice religieux italien",
@@ -5472,7 +5473,7 @@
   },
   "Q23436": {
    "fr": "ville du Royaume-Uni, capitale de l'Écosse",
-   "en": "capital city of Scotland, UK"
+   "en": "capital city of Scotland, United Kingdom"
   },
   "Q234783": {
    "fr": "ville du nord-ouest de l'Azerbaïdjan (statut comparable à celui d'un raïon)",
@@ -5480,7 +5481,7 @@
   },
   "Q23482": {
    "fr": "ville et commune française (chef-lieu du département des Bouches-du-Rhône et de la région Provence-Alpes-Côte d'Azur) et 2e plus grande ville de France",
-   "en": "French commune"
+   "en": "French city and commune"
   },
   "Q235297": {
    "fr": "commune française du département des Côtes-d'Armor",
@@ -5644,7 +5645,7 @@
   },
   "Q241": {
    "fr": "pays de l'archipel caraïbe indépendant depuis 1902",
-   "en": "sovereign state situated on an island in the Caribbean Sea"
+   "en": "island country in the Caribbean and a socialist republic under the one-party rule of the Communist Party of Cuba"
   },
   "Q2410105": {
    "fr": "édifice religieux espagnol",
@@ -6424,7 +6425,7 @@
   },
   "Q2807": {
    "fr": "capitale de l'Espagne",
-   "en": "capital of Spain"
+   "en": "capital and largest city of Spain"
   },
   "Q28070593": {
    "en": "private school in Philippines"
@@ -7044,11 +7045,12 @@
    "en": "village in Batroun District, Lebanon"
   },
   "Q31967375": {
-   "en": "place in Uganda"
+   "fr": "sous-comté en Ouganda",
+   "en": "subcounty in Bulamogi County, Kaliro District, Eastern Region, Uganda"
   },
   "Q31982421": {
    "fr": "lieu, en Ouganda",
-   "en": "in Uganda"
+   "en": "subcounty in Agago North County, Agago District, Northern Region, Uganda"
   },
   "Q319883": {
    "en": "part of Oranienburg, Brandenburg state, Germany"
@@ -7207,6 +7209,7 @@
    "en": "monastery in the West Bank, Palestine"
   },
   "Q3320414": {
+   "fr": "monastère chrétien orthodoxe en Russie",
    "en": "monastery in Russia"
   },
   "Q3321620": {
@@ -7397,7 +7400,7 @@
   },
   "Q33962": {
    "fr": "commune de la province d'Imperia, Ligurie, Italie",
-   "en": "Italian city and comune"
+   "en": "comune of Italy"
   },
   "Q3399377": {
    "fr": "village britannique",
@@ -7601,6 +7604,7 @@
    "en": "school in Athens"
   },
   "Q3563362": {
+   "fr": "ville antique",
    "en": "ancient city of Cappadocia in modern-day Turkey"
   },
   "Q3572": {
@@ -8250,7 +8254,7 @@
   },
   "Q40811": {
    "fr": "capitale de l'Abkhazie",
-   "en": "Capital of Autonomous Republic of Abkhazia, considered part of Georgia by most countries"
+   "en": "capital of Autonomous Republic of Abkhazia, considered part of Georgia by most countries"
   },
   "Q40832": {
    "fr": "commune italienne",
@@ -8484,7 +8488,7 @@
   },
   "Q430776": {
    "fr": "ville en Israël",
-   "en": "city in Israel; predominantly inhabited by Muslim-Arab citizens of Israel; a center of Christian pilgrimage as the childhood home of Jesus"
+   "en": "city in Israel"
   },
   "Q4308175": {
    "en": "monastery, wooden church, architectural landmark, Russian wooden church in Krasnoborskoye rural settlement, Russia"
@@ -8931,6 +8935,7 @@
    "en": "commune in Bouches-du-Rhône, France"
   },
   "Q4833509": {
+   "fr": "ville en Tanzanie",
    "en": "town in Mara, Tanzania"
   },
   "Q48338": {
@@ -9638,7 +9643,7 @@
    "en": "Italian comune"
   },
   "Q53216": {
-   "fr": "commune de la province d'Udine, dans la région autonome du Frioul-Vénétie julienne en Italie",
+   "fr": "commune italienne (province d'Udine) issue d'une ancienne cité romaine",
    "en": "Italian comune based on the ancient Roman city in Italy, at the head of the Adriatic at the edge of the lagoons"
   },
   "Q53245": {
@@ -10713,6 +10718,7 @@
    "en": "abbey located in Savoie, in France"
   },
   "Q636120": {
+   "fr": "ville et commune espagnole",
    "en": "municipality in Spain"
   },
   "Q636734": {
@@ -10732,7 +10738,7 @@
   },
   "Q6397": {
    "fr": "ville et commune française (chef-lieu du département de Vaucluse)",
-   "en": "commune in Vaucluse, France"
+   "en": "city and commune in Vaucluse, France"
   },
   "Q639912": {
    "fr": "péninsule sur la mer Adriatique",
@@ -11119,7 +11125,7 @@
   },
   "Q66616": {
    "fr": "capitale économique et plus grande ville de l'État indien du Madhya Pradesh",
-   "en": "Metropolis in Madhya Pradesh, India"
+   "en": "city in Madhya Pradesh, India"
   },
   "Q666180": {
    "fr": "commune française du département du Nord",
@@ -11450,7 +11456,7 @@
   },
   "Q69616": {
    "fr": "commune suisse du canton des Grisons",
-   "en": "municipality in Switzerland"
+   "en": "municipality in the canton of Grisons in Switzerland"
   },
   "Q6962116": {
    "fr": "localité en Ouganda",
@@ -11485,7 +11491,7 @@
   },
   "Q7003": {
    "fr": "ville française de la Côte-d'Or et chef-lieu de la région Bourgogne-Franche-Comté",
-   "en": "commune in Côte-d'Or, France"
+   "en": "city and commune in Côte-d'Or, France"
   },
   "Q700603": {
    "fr": "commune autrichienne",
@@ -12086,7 +12092,7 @@
    "en": "state of the United States of America"
   },
   "Q79857": {
-   "fr": "ville turque",
+   "fr": "ville de Turquie, préfecture de la province du même nom",
    "en": "metropolitan municipality in Central Anatolia, Turkey"
   },
   "Q79861": {
@@ -12186,7 +12192,7 @@
    "en": "church in Assisi, central Italy, containing the remains of Saint Clare of Assisi"
   },
   "Q810126": {
-   "fr": "édifice religieux",
+   "fr": "ancien édifice religieux à Rome",
    "en": "church in Rome, Papal States"
   },
   "Q810139": {
@@ -12790,8 +12796,8 @@
    "en": "city in the Democratic Republic of Congo, capital of the Haut-Uele province"
   },
   "Q90": {
-   "fr": "capitale et ville la plus peuplée de France",
-   "en": "capital and most populous city in France"
+   "fr": "capitale de la France",
+   "en": "capital of France"
   },
   "Q9007651": {
    "fr": "église espagnole",
@@ -12984,7 +12990,7 @@
    "en": "Italian comune"
   },
   "Q927223": {
-   "en": "monastery in County Offaly, Ireland"
+   "en": "monastery site in County Offaly, Ireland"
   },
   "Q928": {
    "fr": "pays d'Asie du Sud-Est",

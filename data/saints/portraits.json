@@ -45,10 +45,10 @@
    "licence": "GODL-India"
   },
   "alphonse-liguori": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Liguori.jpg/500px-Liguori.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Liguori.jpg",
-   "auteur": "Unknown author Unknown author",
-   "licence": "CC BY-SA 3.0"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/AlphonsusLiguori.jpg/500px-AlphonsusLiguori.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:AlphonsusLiguori.jpg",
+   "auteur": "N.N.",
+   "licence": "Public domain"
   },
   "ambroise-milan": {
    "src": "https://upload.wikimedia.org/wikipedia/commons/9/9a/AmbroseOfMilan.jpg",
@@ -135,9 +135,9 @@
    "licence": "Public domain"
   },
   "ap-ange-bergers-bethleem": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Gaddi_Taddeo_Announcement.jpg/500px-Gaddi_Taddeo_Announcement.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Gaddi_Taddeo_Announcement.jpg",
-   "auteur": "Taddeo Gaddi",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Annunciation_to_the_Shepherds_-_Emerson-White_Hours_-_Getty_Museum_Ms60.jpg/500px-Annunciation_to_the_Shepherds_-_Emerson-White_Hours_-_Getty_Museum_Ms60.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Annunciation_to_the_Shepherds_-_Emerson-White_Hours_-_Getty_Museum_Ms60.jpg",
+   "auteur": "Master of the Houghton Miniatures",
    "licence": "Public domain"
   },
   "ap-ange-du-portugal-loca-do-cabeco": {
@@ -147,9 +147,9 @@
    "licence": "CC BY 4.0"
   },
   "ap-annonciation-nazareth": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Georgia_Kintsvisi_fresco.jpg/500px-Georgia_Kintsvisi_fresco.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Georgia_Kintsvisi_fresco.jpg",
-   "auteur": "uploader Koperczak ( talk ) 06:28, 24 March 2009 (UTC)",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Annunciation_Melozzo_da_Forli_Pantheon.jpg/500px-Annunciation_Melozzo_da_Forli_Pantheon.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Annunciation_Melozzo_da_Forli_Pantheon.jpg",
+   "auteur": "Jastrow",
    "licence": "Public domain"
   },
   "ap-apparition-mariale-de-knock-q93380182": {
@@ -273,10 +273,10 @@
    "licence": "Public domain"
   },
   "ap-christ-saint-martin-amiens": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Lucas_Cranach_d.%C3%84._%28Werkst.%29_-_Portr%C3%A4t_des_Martin_Luther_%28Lutherhaus_Wittenberg%29.jpg/500px-Lucas_Cranach_d.%C3%84._%28Werkst.%29_-_Portr%C3%A4t_des_Martin_Luther_%28Lutherhaus_Wittenberg%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._(Werkst.)_-_Portr%C3%A4t_des_Martin_Luther_(Lutherhaus_Wittenberg).jpg",
-   "auteur": "Workshop of Lucas Cranach the Elder",
-   "licence": "Public domain"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Christ_Church_Cathedral%2C_Dublin_-_Cath%C3%A9drale_Christ_Church_de_Dublin.jpg/500px-Christ_Church_Cathedral%2C_Dublin_-_Cath%C3%A9drale_Christ_Church_de_Dublin.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Christ_Church_Cathedral,_Dublin_-_Cath%C3%A9drale_Christ_Church_de_Dublin.jpg",
+   "auteur": "ESC0601",
+   "licence": "CC BY 4.0"
   },
   "ap-christ-saint-paul-damas": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Fr_Camilo_Conversi%C3%B3n_de_San_Pablo_Museo_Provincial._Segovia.jpg/500px-Fr_Camilo_Conversi%C3%B3n_de_San_Pablo_Museo_Provincial._Segovia.jpg",
@@ -429,10 +429,10 @@
    "licence": "CC BY-SA 4.0"
   },
   "ap-saint-michel-jeanne-d-arc": {
-   "src": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Michael4.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Michael4.jpg",
-   "auteur": "Michael Jaletzke",
-   "licence": "CC BY-SA 3.0"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Contemporaine_afb_jeanne_d_arc.png/500px-Contemporaine_afb_jeanne_d_arc.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Contemporaine_afb_jeanne_d_arc.png",
+   "auteur": "Clément de Fauquembergue",
+   "licence": "Public domain"
   },
   "ap-saint-michel-mont-gargan": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/St_Michel_de_Gargan.jpg/500px-St_Michel_de_Gargan.jpg",
@@ -872,12 +872,6 @@
    "auteur": "Template:Unknown Master, Italian (active 1280s)",
    "licence": "Public domain"
   },
-  "eu-avignon-1433": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Roue_rue_teinturiers.jpg/500px-Roue_rue_teinturiers.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Roue_rue_teinturiers.jpg",
-   "auteur": "Véronique PAGNIER",
-   "licence": "CC BY-SA 3.0"
-  },
   "eu-bagno-di-romagna-1412": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Piazza_Ricasoli_e_Santa_Maria_Assunta_%28Bagno_di_Romagna%29.jpg/500px-Piazza_Ricasoli_e_Santa_Maria_Assunta_%28Bagno_di_Romagna%29.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Piazza_Ricasoli_e_Santa_Maria_Assunta_(Bagno_di_Romagna).jpg",
@@ -891,10 +885,10 @@
    "licence": "CC BY-SA 3.0"
   },
   "eu-betania-1991": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Santuario_de_Betania_Virgen.jpg/500px-Santuario_de_Betania_Virgen.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Santuario_de_Betania_Virgen.jpg",
-   "auteur": "RodolfoBarboza",
-   "licence": "CC BY-SA 4.0"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Iglesia_del_Santuario_de_la_Virgen_de_Betania.jpg/500px-Iglesia_del_Santuario_de_la_Virgen_de_Betania.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Iglesia_del_Santuario_de_la_Virgen_de_Betania.jpg",
+   "auteur": "María Auxiliadora Ramírez Prato",
+   "licence": "CC BY-SA 3.0"
   },
   "eu-blanot-1331": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Procession_Blanot2.jpg/500px-Procession_Blanot2.jpg",
@@ -966,7 +960,7 @@
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Coll%C3%A9giale_SAint-Pierre_%C3%A0_Douai_-_Albums_de_Cro%C3%BF.jpg/500px-Coll%C3%A9giale_SAint-Pierre_%C3%A0_Douai_-_Albums_de_Cro%C3%BF.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Coll%C3%A9giale_SAint-Pierre_%C3%A0_Douai_-_Albums_de_Cro%C3%BF.jpg",
    "auteur": "Adrien de Montigny",
-   "licence": "CC BY-SA 4.0"
+   "licence": "Public domain"
   },
   "eu-dronero-1631": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Dronero.JPG/500px-Dronero.JPG",
@@ -1076,12 +1070,6 @@
    "auteur": "amaianos",
    "licence": "CC BY 2.0"
   },
-  "eu-offida-1273": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Offida_-_Piazza_del_popolo.jpg/500px-Offida_-_Piazza_del_popolo.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Offida_-_Piazza_del_popolo.jpg",
-   "auteur": "Rollopack",
-   "licence": "CC BY-SA 4.0"
-  },
   "eu-patierno-1772": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Cupole_della_basilica_di_Santa_Maria_della_Sanit%C3%A0.jpg/500px-Cupole_della_basilica_di_Santa_Maria_della_Sanit%C3%A0.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Cupole_della_basilica_di_Santa_Maria_della_Sanit%C3%A0.jpg",
@@ -1130,12 +1118,6 @@
    "auteur": "Paolo Uccello",
    "licence": "Public domain"
   },
-  "eu-siena-1730": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/SienaSanFrancesco.JPG/500px-SienaSanFrancesco.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:SienaSanFrancesco.JPG",
-   "auteur": "Gabbg82 at Italian Wikipedia",
-   "licence": "Public domain"
-  },
   "eu-sokolka-2008": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/%2CSok%C3%B3%C5%82ka_%C5%9Aw.Antoniego_cud_eucharystyczny.jpg/500px-%2CSok%C3%B3%C5%82ka_%C5%9Aw.Antoniego_cud_eucharystyczny.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:,Sok%C3%B3%C5%82ka_%C5%9Aw.Antoniego_cud_eucharystyczny.jpg",
@@ -1177,12 +1159,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Veroli_panorama.jpg",
    "auteur": "enricohl",
    "licence": "CC BY 2.0"
-  },
-  "eu-volterra-1472": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Volterra_from_above._June_2024.jpg/500px-Volterra_from_above._June_2024.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Volterra_from_above._June_2024.jpg",
-   "auteur": "BobTanGo",
-   "licence": "CC BY 4.0"
   },
   "eu-weingarten-1094": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Blutritt_2011_Blick_von_der_Basilikatreppe_2.jpg/500px-Blutritt_2011_Blick_von_der_Basilikatreppe_2.jpg",
@@ -1485,9 +1461,9 @@
    "licence": "Public domain"
   },
   "jean-damascene": {
-   "src": "https://upload.wikimedia.org/wikipedia/commons/2/24/Ioann_Damaskin_ikona.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ioann_Damaskin_ikona.jpg",
-   "auteur": "",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/4/42/Athonite_Fresco_Icon_of_Saint_John_of_Damascus.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Athonite_Fresco_Icon_of_Saint_John_of_Damascus.jpg",
+   "auteur": "Unknown author Unknown author",
    "licence": "Public domain"
   },
   "jean-de-dieu": {
@@ -1551,9 +1527,9 @@
    "licence": "Public domain"
   },
   "jeanne-arc": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Contemporaine_afb_jeanne_d_arc.png/500px-Contemporaine_afb_jeanne_d_arc.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Contemporaine_afb_jeanne_d_arc.png",
-   "auteur": "Clément de Fauquembergue",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Albert_Lynch_-_Jeanne_d%27Arc.png/500px-Albert_Lynch_-_Jeanne_d%27Arc.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Albert_Lynch_-_Jeanne_d%27Arc.png",
+   "auteur": "Albert Lynch",
    "licence": "Public domain"
   },
   "jeanne-de-chantal": {
@@ -1773,10 +1749,10 @@
    "licence": "Public domain"
   },
   "lucie-syracuse": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Francisco_de_Zurbar%C3%A1n%2C_Saint_Lucy%2C_c._1625-1630%2C_NGA_12209.jpg/500px-Francisco_de_Zurbar%C3%A1n%2C_Saint_Lucy%2C_c._1625-1630%2C_NGA_12209.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n,_Saint_Lucy,_c._1625-1630,_NGA_12209.jpg",
-   "auteur": "Francisco de Zurbarán",
-   "licence": "CC0"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Santa_L%C3%BAcia_de_Siracusa.png/500px-Santa_L%C3%BAcia_de_Siracusa.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Santa_L%C3%BAcia_de_Siracusa.png",
+   "auteur": "Weiszflog Irmãos",
+   "licence": "Public domain"
   },
   "ludmila": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Saint_Ludmila_icon.jpg/500px-Saint_Ludmila_icon.jpg",
@@ -1863,9 +1839,9 @@
    "licence": "Public domain"
   },
   "marie": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Duccio_The-Madonna-and-Child-128.jpg/500px-Duccio_The-Madonna-and-Child-128.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Duccio_The-Madonna-and-Child-128.jpg",
-   "auteur": "Duccio di Buoninsegna",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Oranta.jpg/500px-Oranta.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Oranta.jpg",
+   "auteur": "Unknown author Unknown author",
    "licence": "Public domain"
   },
   "marie-alphonsine": {
@@ -4857,9 +4833,9 @@
    "licence": "Public domain"
   },
   "wd-beatrice-de-nazareth-q454198": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Beatrijs_van_Nazareth.tif/lossless-page1-120px-Beatrijs_van_Nazareth.tif.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Beatrijs_van_Nazareth.tif",
-   "auteur": "",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Beatricis_Stamboom_s._Humbelindis_-_Mari%C3%ABnlof.jpg/500px-Beatricis_Stamboom_s._Humbelindis_-_Mari%C3%ABnlof.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Beatricis_Stamboom_s._Humbelindis_-_Mari%C3%ABnlof.jpg",
+   "auteur": "Unknown author Unknown author",
    "licence": "Public domain"
   },
   "wd-beatrice-de-rome-q19202889": {
@@ -4881,10 +4857,10 @@
    "licence": "Public domain"
   },
   "wd-beatus-q553113": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/El_Beato%2C_con_su_pluma_y_su_mente_%28Jes%C3%BAs_Otero%29.jpg/500px-El_Beato%2C_con_su_pluma_y_su_mente_%28Jes%C3%BAs_Otero%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:El_Beato,_con_su_pluma_y_su_mente_(Jes%C3%BAs_Otero).jpg",
-   "auteur": "Jl FilpoC",
-   "licence": "CC BY 4.0"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Monasterio_de_Santo_Toribio_de_Li%C3%A9bana_16.jpg/500px-Monasterio_de_Santo_Toribio_de_Li%C3%A9bana_16.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Monasterio_de_Santo_Toribio_de_Li%C3%A9bana_16.jpg",
+   "auteur": "Simon Burchell",
+   "licence": "CC BY-SA 4.0"
   },
   "wd-begge-d-andenne-q266765": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Jacob_Jordaens_-_Saint_Begga.jpg/500px-Jacob_Jordaens_-_Saint_Begga.jpg",
@@ -5469,10 +5445,10 @@
    "licence": "CC BY 3.0"
   },
   "wd-burchard-de-wurtzbourg-q516172": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/BurckarduswholeBW.jpg/500px-BurckarduswholeBW.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:BurckarduswholeBW.jpg",
-   "auteur": "Johann Salver",
-   "licence": "Public domain"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Heiliger_Burkard_09.06.2025_02.jpg/500px-Heiliger_Burkard_09.06.2025_02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Heiliger_Burkard_09.06.2025_02.jpg",
+   "auteur": "Nilaxus",
+   "licence": "CC BY-SA 4.0"
   },
   "wd-buriana-q4099574": {
    "src": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Saint_Buriana_depicted_in_a_church_window.png",
@@ -6705,10 +6681,10 @@
    "licence": "Public domain"
   },
   "wd-david-q41370": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/King_David%2C_the_King_of_Israel.jpg/500px-King_David%2C_the_King_of_Israel.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:King_David,_the_King_of_Israel.jpg",
-   "auteur": "Gerard van Honthorst",
-   "licence": "Public domain"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Prophet_and_King_David_%28Orthodox_Christian_icon%29.png/500px-Prophet_and_King_David_%28Orthodox_Christian_icon%29.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Prophet_and_King_David_(Orthodox_Christian_icon).png",
+   "auteur": "http://www.obraz.org/",
+   "licence": "CC BY-SA 4.0"
   },
   "wd-david-roldan-lara-q17362081": {
    "src": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Dawid_Rold%C3%A1n_Lara.jpg",
@@ -7719,10 +7695,10 @@
    "licence": "CC BY-SA 3.0"
   },
   "wd-ernest-de-zwiefalten-q3732351": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Zwiefalten15.jpeg/500px-Zwiefalten15.jpeg",
-   "page": "https://commons.wikimedia.org/wiki/File:Zwiefalten15.jpeg",
-   "auteur": "Effi Schweizer",
-   "licence": "Public domain"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Ernest_07039.JPG/500px-Ernest_07039.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Ernest_07039.JPG",
+   "auteur": "G.Garitan",
+   "licence": "CC BY-SA 3.0"
   },
   "wd-eskil-de-tuna-q1091381": {
    "src": "https://upload.wikimedia.org/wikipedia/commons/0/09/Overselo_L1valv4a_detail_%28left%29.jpg",
@@ -8553,10 +8529,10 @@
    "licence": "Public domain"
   },
   "wd-florentino-asensio-barroso-q8213971": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Retrato_Florentino_Asensio_01_%28recorte%2C_sin_marco%29.jpg/500px-Retrato_Florentino_Asensio_01_%28recorte%2C_sin_marco%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Retrato_Florentino_Asensio_01_(recorte,_sin_marco).jpg",
-   "auteur": "Iglesia en Valladolid",
-   "licence": "CC BY-SA 2.0"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Florentino_Asensio_Barroso.jpg/500px-Florentino_Asensio_Barroso.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Florentino_Asensio_Barroso.jpg",
+   "auteur": "Anonymous Unknown author",
+   "licence": "Public domain"
   },
   "wd-florian-de-lorch-q298845": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Svatoborice_Florian.jpg/500px-Svatoborice_Florian.jpg",
@@ -9810,7 +9786,7 @@
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/0393_-_Milano_-_San_Nazaro_-_Epigrafe_vescovo_Glicerio_%28435-437%29_-_Foto_Giovanni_Dall%27Orto_5-May-2007.jpg/500px-0393_-_Milano_-_San_Nazaro_-_Epigrafe_vescovo_Glicerio_%28435-437%29_-_Foto_Giovanni_Dall%27Orto_5-May-2007.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:0393_-_Milano_-_San_Nazaro_-_Epigrafe_vescovo_Glicerio_(435-437)_-_Foto_Giovanni_Dall%27Orto_5-May-2007.jpg",
    "auteur": "Giovanni Dall'Orto",
-   "licence": "Attribution"
+   "licence": "CC BY-SA 2.5 it"
   },
   "wd-goar-de-rhenanie-q447663": {
    "src": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Saint_Goar.png",
@@ -10491,9 +10467,9 @@
    "licence": "Public domain"
   },
   "wd-hildegrin-de-chalons-q323137": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Hildegrim_als_Zentralfigur_in_der_Bronze-Gittert%C3%BCr_der_Ludgeriden-Krypta.jpg/500px-Hildegrim_als_Zentralfigur_in_der_Bronze-Gittert%C3%BCr_der_Ludgeriden-Krypta.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Hildegrim_als_Zentralfigur_in_der_Bronze-Gittert%C3%BCr_der_Ludgeriden-Krypta.jpg",
-   "auteur": "Ab2505 (cropped by Rabanus Flavus )",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Bronzegitter-Liudgeridenkrypta-Essen-Werden-2026.jpg/500px-Bronzegitter-Liudgeridenkrypta-Essen-Werden-2026.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bronzegitter-Liudgeridenkrypta-Essen-Werden-2026.jpg",
+   "auteur": "Tuxyso",
    "licence": "CC BY-SA 4.0"
   },
   "wd-hiob-poczajowski-q1305306": {
@@ -10713,8 +10689,8 @@
    "licence": "CC BY-SA 4.0"
   },
   "wd-ida-von-nivelles-q1656569": {
-   "src": "https://upload.wikimedia.org/wikipedia/commons/7/74/Sant%27Ida_%28Ita%29_37900.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Sant%27Ida_(Ita)_37900.jpg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Stamboom_s._Humbelindis_-_Mari%C3%ABnlof_Ida_van_Niveliensis.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Stamboom_s._Humbelindis_-_Mari%C3%ABnlof_Ida_van_Niveliensis.jpg",
    "auteur": "Unknown author Unknown author",
    "licence": "Public domain"
   },
@@ -10839,9 +10815,9 @@
    "licence": "CC BY-SA 3.0"
   },
   "wd-innocent-de-moscou-q982977": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Innocent_of_Alaska_4.jpg/500px-Innocent_of_Alaska_4.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Innocent_of_Alaska_4.jpg",
-   "auteur": "Unknown author Unknown author",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Innokentiy.jpg/500px-Innokentiy.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Innokentiy.jpg",
+   "auteur": "П.П. Протасов",
    "licence": "Public domain"
   },
   "wd-innocent-du-mans-q3151401": {
@@ -11065,6 +11041,12 @@
    "page": "https://commons.wikimedia.org/wiki/File:Ballylooby_Church_of_Our_Lady_and_St._Kieran_North_Transept_East_Window_Detail_Saint_Ita_2012_09_08.jpg",
    "auteur": "Andreas F. Borchert",
    "licence": "CC BY-SA 4.0"
+  },
+  "wd-itte-idoberge-q259551": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Devotieprent_van_de_heilige_Ida_van_Nijvel%2C_asset_CW8dRMEqIZQVKAeOrlxiVyxA.tif/lossy-page1-500px-Devotieprent_van_de_heilige_Ida_van_Nijvel%2C_asset_CW8dRMEqIZQVKAeOrlxiVyxA.tif.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Devotieprent_van_de_heilige_Ida_van_Nijvel,_asset_CW8dRMEqIZQVKAeOrlxiVyxA.tif",
+   "auteur": "Unknown",
+   "licence": "CC0"
   },
   "wd-iuliu-hossu-q239423": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Iuliu_Hossu_2.jpg/500px-Iuliu_Hossu_2.jpg",
@@ -13154,6 +13136,12 @@
    "auteur": "Didier Descouens",
    "licence": "CC BY-SA 4.0"
   },
+  "wd-liberat-weiss-q1822920": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Three_Franciscan.Capuchin_missionaries_stoned_to_death_at_Abbo_Square%2C_3_March_1716.jpg/500px-Three_Franciscan.Capuchin_missionaries_stoned_to_death_at_Abbo_Square%2C_3_March_1716.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Three_Franciscan.Capuchin_missionaries_stoned_to_death_at_Abbo_Square,_3_March_1716.jpg",
+   "auteur": "Andreas Nunzer",
+   "licence": "Public domain"
+  },
   "wd-liberata-da-como-q3831629": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Paruzzaro_Chiesa_San_Marcello_Santa_Liberata.jpg/500px-Paruzzaro_Chiesa_San_Marcello_Santa_Liberata.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Paruzzaro_Chiesa_San_Marcello_Santa_Liberata.jpg",
@@ -13635,9 +13623,9 @@
    "licence": "Public domain"
   },
   "wd-lutgarde-de-tongres-q291708": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Santa_Lutgarda-Goya.JPG/500px-Santa_Lutgarda-Goya.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Santa_Lutgarda-Goya.JPG",
-   "auteur": "Francisco Goya",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Gaspar_de_Crayer_-_Christ_appearing_to_Saint_Lutgarde.jpg/500px-Gaspar_de_Crayer_-_Christ_appearing_to_Saint_Lutgarde.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Gaspar_de_Crayer_-_Christ_appearing_to_Saint_Lutgarde.jpg",
+   "auteur": "Gaspar de Crayer",
    "licence": "Public domain"
   },
   "wd-lydie-de-thyatire-q292282": {
@@ -15512,6 +15500,12 @@
    "auteur": "Codice1000",
    "licence": "CC BY-SA 4.0"
   },
+  "wd-mirope-of-chios-q3858908": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Saint_martyr_Myrope.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Saint_martyr_Myrope.jpg",
+   "auteur": "unknown, dead before 1923",
+   "licence": "Public domain"
+  },
   "wd-miroslav-bulesic-q12352724": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Blazeni_Miroslav_Bulesic.jpg/500px-Blazeni_Miroslav_Bulesic.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Blazeni_Miroslav_Bulesic.jpg",
@@ -16095,10 +16089,10 @@
    "licence": "Public domain"
   },
   "wd-ombeline-de-jully-q1636776": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Saint_Umbeline_-_Portugal_-_17th_century_-_wood.JPG/500px-Saint_Umbeline_-_Portugal_-_17th_century_-_wood.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Saint_Umbeline_-_Portugal_-_17th_century_-_wood.JPG",
-   "auteur": "José Luiz",
-   "licence": "CC BY-SA 3.0"
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/02/Stamboom_s._Humbelindis_-_Marienlof_06.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Stamboom_s._Humbelindis_-_Marienlof_06.jpg",
+   "auteur": "Unknown author Unknown author",
+   "licence": "Public domain"
   },
   "wd-onesime-q319568": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Onesimus_of_Byzantium_%28Menologion_of_Basil_II%29.jpg/500px-Onesimus_of_Byzantium_%28Menologion_of_Basil_II%29.jpg",
@@ -19023,10 +19017,10 @@
    "licence": "Public domain"
   },
   "wd-simon-stock-q721003": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Convento_del_Carmine%2C_tondo.JPG/500px-Convento_del_Carmine%2C_tondo.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Convento_del_Carmine,_tondo.JPG",
-   "auteur": "sailko",
-   "licence": "CC BY 2.5"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Augustins_-_Saint_Simon_Stock_by_Marc_Arcis.jpg/500px-Augustins_-_Saint_Simon_Stock_by_Marc_Arcis.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Augustins_-_Saint_Simon_Stock_by_Marc_Arcis.jpg",
+   "auteur": "Didier Descouens",
+   "licence": "Public domain"
   },
   "wd-simone-fidati-da-cascia-q2384461": {
    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Simon_and_Rita_of_Cascia_%28cropped%29.gif",
@@ -20029,12 +20023,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_June_-_23_Triphyllius.jpg",
    "auteur": "File:Menaion icon (17 c., TsAK) - June.jpg",
    "licence": "Public domain"
-  },
-  "wd-tropez-de-pise-q1303653": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Blason_ville_fr_Saint-Tropez2_%28Var%29.svg/500px-Blason_ville_fr_Saint-Tropez2_%28Var%29.svg.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Blason_ville_fr_Saint-Tropez2_(Var).svg",
-   "auteur": "",
-   "licence": "CC BY-SA 3.0"
   },
   "wd-trudon-q2589783": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Saint_Trudon.jpg/500px-Saint_Trudon.jpg",
